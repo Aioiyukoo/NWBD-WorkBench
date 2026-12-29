@@ -1,0 +1,31 @@
+/* 字体栈覆盖（业务侧，不改 src/ds/）：项目自托管的 Noto Sans SC 必须排第一，
+   避免本机装有 Source Han Sans SC 的机器优先用本地字体导致观感不一致。
+   @font-face 由 src/ds/tokens.css 声明，文件位于 public/fonts/。 */
+:root {
+  --font-sans: 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  /* 展示类数字：DINPro（用户提供，自托管于 public/fonts/），替代 D-DIN；D-DIN 保留为回退 */
+  --font-num: 'DINPro', 'D-DIN', sans-serif;
+}
+
+/* DINPro：只登记设计系统允许的 400 / 500 / 600；600 使用 Bold 字形文件（Light / Black 不导入） */
+@font-face {
+  font-family: 'DINPro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/DINPro-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DINPro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/DINPro-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DINPro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/DINPro-600.woff2') format('woff2');
+}

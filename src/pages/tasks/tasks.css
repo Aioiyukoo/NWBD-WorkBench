@@ -1,0 +1,403 @@
+/* 业务侧临时令牌（待回补 ds，见 docs/DS-TODO.md） */
+:root {
+  --color-bg-subtle: #fafbfc;
+}
+
+/* 我的任务 · 投标管理：仅引用 tokens.css 令牌 */
+.tasks {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+/* 选中下划线用品牌色（ds 下划线 tab 规格：2px、scaleX 入场） */
+.tasks-tabs .tb-tabs {
+  gap: var(--space-5);
+}
+/* 未选中 tab 悬停底：负内缩的叠加块，不改变 tab 占位 */
+.tasks-tabs .tb-tabs__tab:not([aria-selected='true']):hover::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-1) calc(var(--space-2) * -1);
+  border-radius: var(--radius-tag);
+  background: var(--color-bg-hover);
+  pointer-events: none;
+}
+.tasks-tabs .tb-tabs__tab::after {
+  background: var(--color-brand-base);
+}
+.bidding {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.bidding__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.bidding__search {
+  flex: none;
+  width: calc(var(--table-col-xl) - var(--size-control-lg)); /* 280 */
+  max-width: 100%;
+}
+.bidding__search .input {
+  border-radius: var(--radius-full);
+  border-color: var(--color-border-soft);
+}
+.bidding__filters {
+  display: flex;
+  gap: var(--space-3);
+  margin-right: auto;
+}
+.bidding__bar .input {
+  height: var(--tb-ctl);
+}
+.bidding__filters .combo {
+  min-width: calc(var(--space-8) + var(--space-7));
+}
+.bidding__filters .combo + .combo {
+  min-width: calc(var(--space-8) * 2 + var(--space-3)); /* 140 */
+}
+.bidding__filters .select-trigger .input__chevron {
+  position: static;
+  flex: none;
+  width: var(--space-3);
+  height: var(--space-3);
+  color: var(--color-text-3);
+}
+.bidding__list {
+  display: grid;
+  gap: var(--space-card-gap); /* 卡片列表间距 8（投标管理 / 合同管理共用） */
+}
+.bidding__pager {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 卡片：上段「对象」白底 / 下段「过程」subtle 底；圆角由 overflow 裁切，无分隔线 */
+.pcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+  cursor: pointer;
+  transition: border-color var(--duration-hover) var(--ease-standard);
+}
+/* hover：只改描边为品牌色 35%；底色、阴影不变 */
+.pcard:hover {
+  border-color: color-mix(in srgb, var(--color-brand-base) 35%, transparent);
+}
+.pcard:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-brand-base);
+  outline-offset: var(--border-width-focus);
+}
+/* 上段：单行两端——左 名称 + 编号，右 剩余时间 · 待办（不收缩） */
+.pcard__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-4) var(--detail-gap) var(--space-3);
+}
+.pcard__name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+}
+/* 标题图标色块：28×28、圆角 8、品牌色 8% 底、16 品牌色图标；距名称 12（容器 gap 8 + 4）；装饰性，hover 不变 */
+.pcard__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  align-self: center;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  /* 上下负边距：28 的方块不撑高 24 的标题行，并与标题行垂直居中 */
+  margin: calc((var(--text-title-lh) - var(--size-control-sm)) / 2) var(--space-1) calc((var(--text-title-lh) - var(--size-control-sm)) / 2) 0;
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--color-brand-base) 8%, transparent);
+  color: var(--color-brand-base);
+}
+.pcard__mark svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+.pcard__title {
+  min-width: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-title-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pcard__code,
+.pcard__info {
+  flex: none;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-3);
+  white-space: nowrap;
+}
+.pcard__info {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+/* 卡片小号标签：ds Tag 无小号档，按 高 20 / 12 / 内边距 0 8 / 圆角 4 覆盖；待办为中性，临界截止为 danger 淡底深字 */
+.pcard__tag .tag {
+  height: calc(var(--space-5) - var(--space-1));
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  font-weight: var(--weight-regular);
+  background: var(--neutral-100); /* 标签底色（不随悬停令牌变为半透明） */
+  color: var(--color-text-2);
+}
+.pcard__tag.is-warning .tag {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+.pcard__tag.is-danger .tag {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+.pcard__label {
+  color: var(--color-text-3);
+}
+.pcard__remain.is-normal {
+  color: var(--color-text-3);
+}
+.pcard__remain.is-warning {
+  color: var(--color-warning);
+}
+.pcard__remain.is-danger {
+  color: var(--color-danger);
+}
+.pcard__steps {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space-8) * 3 + var(--space-4)); /* 步骤区与进度数字安全距 208 */
+  padding: var(--space-3) var(--detail-gap) calc(var(--space-3) + var(--border-width-focus));
+  background: var(--color-bg-subtle);
+}
+
+/* 整体进度：品牌色 12% 淡印；绝对定位，不撑高卡片 */
+.pcard__steps > .pstep {
+  flex: 1;
+  min-width: 0;
+}
+.pcard__progress {
+  flex: none;
+  width: var(--space-8); /* 固定宽（容纳「100%」），各卡片步骤区等宽、节点上下对齐 */
+  text-align: right;
+  pointer-events: none;
+}
+.pcard__progress-value {
+  /* 展示类数字：--font-num（DINPro，含 600） */
+  font-family: var(--font-num);
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: color-mix(in srgb, var(--color-brand-base) 12%, transparent);
+}
+
+/* 抽屉 */
+.pd {
+  display: grid;
+  gap: var(--space-4); /* 区块之间 16 */
+}
+.pd__head {
+  display: grid;
+  gap: var(--space-2); /* 项目名 → 元信息行 8 */
+  margin-bottom: var(--space-1); /* 头部区 → 第一个区块 20（16 + 4） */
+}
+.pd__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.pd__title {
+  min-width: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-title-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+.pd__title-row .badge {
+  flex: none;
+}
+.pd__sub {
+  font-size: var(--text-body-s);
+  color: var(--color-text-3);
+}
+.pd__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.pd__cell dt {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.pd__cell dd {
+  margin: 0;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-1);
+}
+.pd__sec {
+  display: grid;
+  gap: var(--space-3); /* 标题 → 内容 12 */
+}
+/* 三个区块统一容器：canvas 底、圆角 12、内边距 16 20、无描边无阴影 */
+.pd__box {
+  margin: 0;
+  padding: var(--space-4) var(--detail-gap);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-canvas);
+}
+.pd__sec-title {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+.pd__source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-body-s);
+  color: var(--color-text-2);
+}
+/* 流程节点与产出成果：纵向步骤条（轨道 28 + 内容列；内容自上而下：标题行 / 执行行 / 产出清单） */
+.pd-flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pd-flow__step {
+  display: grid;
+  grid-template-columns: calc(var(--size-icon-md) + var(--space-2)) minmax(0, 1fr);
+  column-gap: var(--space-2);
+}
+.pd-flow__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* 竖线：从圆下方延伸到下一步（含步距）；已完成步为 success，其余 border-subtle */
+.pd-flow__line {
+  flex: 1;
+  width: var(--border-width);
+  margin-top: var(--space-1);
+  background: var(--color-border-subtle);
+}
+.pd-flow__step.is-passed .pd-flow__line {
+  background: var(--status-success-fill);
+}
+.pd-flow__body {
+  min-width: 0;
+  padding-bottom: var(--detail-gap); /* 步骤之间 20 */
+}
+.pd-flow__step:last-child .pd-flow__body {
+  padding-bottom: 0;
+}
+/* 节点圆：与卡片一致——状态浅底 + 描边 + 深字；已完成描边 1px，未开始白底灰边 */
+.pd-flow__dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  border-radius: var(--radius-full);
+  background: var(--st-bg);
+  color: var(--st-text);
+  box-shadow: inset 0 0 0 calc(var(--border-width) * 1.5) var(--st-fill);
+  font-size: var(--text-caption);
+  line-height: 1;
+}
+.pd-flow__dot svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+.pd-flow__dot--done {
+  box-shadow: inset 0 0 0 var(--border-width) var(--st-fill);
+}
+.pd-flow__dot--pending {
+  background: var(--color-bg-surface);
+  box-shadow: inset 0 0 0 calc(var(--border-width) * 1.5) var(--color-border);
+  color: var(--color-text-3);
+}
+.pd-flow__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--size-icon-md);
+}
+.pd-flow__head .badge {
+  margin: calc((var(--size-icon-md) - var(--tag-h)) / 2) 0; /* 徽标 24 不撑高 20 的名称行 */
+}
+.pd-flow__name {
+  font-size: var(--text-body);
+  line-height: var(--size-icon-md);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.pd-flow__link.btn {
+  margin-left: auto;
+}
+.pd-flow__meta {
+  margin-top: var(--space-1); /* 阶段名行 → 执行行 4 */
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+/* 产出清单：左边缘与阶段名对齐；一行三列，列距 16、行距 8 */
+.pd-flow__outputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-2) 0 0; /* 执行行 → 产出 8 */
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.pd-flow__outputs li {
+  display: flex;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.pd-flow__outputs li.is-done {
+  color: var(--color-text-1);
+}
+.pd-flow__mark {
+  flex: none;
+  color: var(--status-neutral-fill);
+}
+.pd-flow__outputs li.is-done .pd-flow__mark {
+  color: var(--color-success);
+}
+.pd-flow__out-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

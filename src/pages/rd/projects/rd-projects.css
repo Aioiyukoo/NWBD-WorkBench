@@ -1,0 +1,237 @@
+/* 研发部 · 我的项目（卡片外观复用市场部 .pcard；只用令牌） */
+.rd-projects {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.rd-projects__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-7) 0;
+}
+
+/* 研发项目卡：市场部 .pcard 的内容变体，只补以下差异（外壳 / 标题行 / 暗印沿用 tasks.css） */
+/* 标题行下方 meta：与名称左对齐（色块 28 + 间距 12） */
+.rd-card__head {
+  padding-bottom: var(--space-1);
+}
+.rd-card__meta {
+  display: flex; /* 四字段左对齐依次排列 */
+  margin: 0;
+  padding: 0 var(--detail-gap) var(--space-3) calc(var(--detail-gap) + var(--size-control-sm) + var(--space-3));
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rd-card__meta-item {
+  position: relative;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rd-card__meta-item + .rd-card__meta-item {
+  padding-left: calc(var(--space-5) * 2); /* 分割线左右各 24 */
+}
+/* 副标题字段间纵向短线：位于列交界处；用边框而非 1px 背景，非整数缩放下粗细一致 */
+.rd-card__meta-item + .rd-card__meta-item::before {
+  content: '';
+  position: absolute;
+  left: var(--space-5);
+  top: 50%;
+  height: var(--space-3); /* 12 */
+  transform: translateY(-50%);
+  border-left: var(--border-width) solid var(--color-border);
+}
+/* 标题行：名称 / 标签同一行；标签不收缩，长标题由名称省略 */
+.rd-card__head .pcard__name .pcard__tag {
+  flex: none;
+}
+/* 研发卡标签组：垂直居中、靠右 */
+.rd-card__info {
+  align-items: center;
+  justify-content: flex-end;
+}
+.rd-card .pcard__info .status {
+  font-size: var(--text-caption);
+}
+/* info 淡底标签：同市场部 .pcard__tag.is-warning / is-danger 写法 */
+.pcard__tag.is-info .tag {
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+/* 研发卡下段：阶段区与右侧暗印横向无间距（纵向 208 沿视觉编辑器设定，单行时不生效） */
+.rd-card__steps {
+  gap: calc(var(--space-8) * 3 + var(--space-4)) 0;
+}
+/* 步骤区翻面容器：高度保持原「步骤 + 统计行」总高（节点 20 + 4 + 阶段名 18 + 12 + 统计行 20），卡片高度不变 */
+.rd-card__flow {
+  position: relative;
+  display: grid;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--size-icon-md) + var(--space-1) + var(--text-caption-lh) + var(--space-3) + var(--text-body-s-lh));
+  perspective: calc(var(--space-8) * 10);
+}
+.rd-card__face {
+  transition:
+    transform var(--duration-expand) var(--ease-standard),
+    opacity var(--duration-expand) var(--ease-standard),
+    visibility 0s linear var(--duration-expand);
+  transform-origin: center top;
+  backface-visibility: hidden;
+}
+.rd-card__face--front {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.rd-card__face--front > .pstep {
+  flex: 1;
+  min-width: 0;
+}
+/* 正面：翻起（绕上沿向后倒）+ 上移淡出 */
+.rd-card__flow.is-flipped .rd-card__face--front {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(var(--space-2) * -1)) rotateX(35deg);
+}
+/* 背面：不透明白色层等高覆盖，从下方轻翻入 */
+.rd-card__face--back {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(var(--space-2)) rotateX(-35deg);
+  transform-origin: center bottom;
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface);
+}
+.rd-card__flow.is-flipped .rd-card__face--back {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    transform var(--duration-expand) var(--ease-standard),
+    opacity var(--duration-expand) var(--ease-standard),
+    visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rd-card__face,
+  .rd-card__flow.is-flipped .rd-card__face--back {
+    transition: none;
+  }
+  .rd-card__flow.is-flipped .rd-card__face--front,
+  .rd-card__face--back {
+    transform: none;
+  }
+}
+
+/* 阶段区：市场部 Stepper 紧凑式节点（圆 20 / ✓ / 序号 / 状态色不变），8 步等分，名称置于节点下方；隐藏第二行状态 */
+.rd-card .pstep--compact .pstep__item,
+.rd-card .pstep--compact .pstep__item:last-child {
+  position: relative;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+.rd-card .pstep--compact .pstep__node {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+.rd-card .pstep--compact .pstep__text {
+  justify-items: center;
+  max-width: 100%;
+}
+.rd-card .pstep--compact .pstep__meta {
+  display: none;
+}
+.rd-card .pstep--compact .pstep__name {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-3);
+}
+.rd-card .pstep--compact .pstep__node.pstep--done .pstep__name {
+  color: var(--color-text-2);
+}
+.rd-card .pstep--compact .pstep__node.is-current .pstep__name {
+  color: var(--color-brand-base);
+  font-weight: var(--weight-medium);
+}
+/* 连线：从本节点圆右侧 8 到下一节点圆左侧 8（各段等宽，圆心在段中点） */
+.rd-card .pstep--compact .pstep__line {
+  position: absolute;
+  top: calc(var(--border-width) + var(--size-icon-md) / 2 - var(--border-width) * 0.75);
+  left: calc(50% + var(--size-icon-md) / 2 + var(--space-2));
+  right: calc(-50% + var(--size-icon-md) / 2 + var(--space-2));
+  min-width: 0;
+  margin: 0;
+}
+
+/* 背面统计：四列等分、居中；大数字（--font-num 展示级）+ 说明文字 */
+.rd-card__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  margin: 0;
+}
+.rd-card__stat {
+  display: flex;
+  flex-direction: column-reverse; /* DOM 为 dt → dd（语义顺序）；视觉数字在上、标题在下 */
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.rd-card__stat-value {
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  color: var(--color-text-1);
+}
+.rd-card__stat-label {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+  white-space: nowrap;
+}
+.rd-card__stat.is-info .rd-card__stat-value {
+  color: var(--color-info);
+}
+.rd-card__stat.is-success .rd-card__stat-value {
+  color: var(--color-success);
+}
+.rd-card__stat.is-danger .rd-card__stat-value {
+  color: var(--color-danger);
+}
+.rd-card__stat.is-muted .rd-card__stat-value {
+  color: var(--color-text-3);
+}
+
+/* 新建项目弹窗（置顶标签表单） */
+.rdnp {
+  display: grid;
+  gap: var(--space-4);
+}
+.rdnp__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.rdnp__hint {
+  margin: 0;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}

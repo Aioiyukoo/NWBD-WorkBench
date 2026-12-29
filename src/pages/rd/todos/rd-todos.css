@@ -1,0 +1,207 @@
+/* 研发部 · 我的待办（只引用 tokens.css 令牌） */
+.td {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.td-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.td-empty {
+  padding: var(--space-7) 0;
+}
+
+/* 类型标签色：同 .pcard__tag 的 warning / danger 写法；info 淡底 */
+.pcard__tag.is-info .tag {
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+
+/* 待办卡片：ds Card + 浅描边（Card 本身只有阴影） */
+.td-card .ccard {
+  height: auto;
+  border: var(--border-width) solid var(--color-border-subtle);
+}
+.td-card__tags {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+.td-card__proj {
+  display: inline-flex;
+  border-radius: var(--radius-xs);
+}
+.td-card__proj .tag {
+  cursor: pointer;
+  transition: color var(--duration-hover) var(--ease-standard);
+}
+.td-card__proj:hover .tag {
+  color: var(--color-brand-base);
+}
+.td-card__proj:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-brand-base);
+  outline-offset: var(--border-width-focus);
+}
+.td-card__lines {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+.td-card__k {
+  color: var(--color-text-1);
+}
+.td-card__hint {
+  color: var(--color-text-3);
+}
+.ccard__foot .btn {
+  flex: none;
+}
+
+/* 内容：最多 2 行，超出以「… 展开全文」收尾（链接绝对定位在第 2 行右端，用 surface 底色盖住被截断的字） */
+.td-clamp {
+  position: relative;
+}
+.td-clamp__text {
+  margin: 0;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+  max-height: calc(var(--text-body-s-lh) * 2);
+  overflow: hidden;
+}
+.td-clamp__text.is-open {
+  max-height: none;
+}
+.td-clamp__more.btn {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: var(--text-body-s-lh);
+  min-height: 0;
+  padding-left: var(--space-1);
+  background: var(--color-bg-surface);
+}
+.td-clamp__less.btn {
+  display: inline-flex;
+  min-height: 0;
+  vertical-align: baseline;
+}
+
+/* 筛选面板：每项一行（复选框 + 类型 + 右侧数量），0 项灰显但可选 */
+.td-fm__list {
+  display: grid;
+  gap: var(--space-1);
+}
+.check.fm-option.td-fm__opt {
+  display: flex;
+  width: 100%;
+}
+.td-fm__n {
+  margin-left: auto;
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.check.fm-option.td-fm__opt.is-zero {
+  color: var(--color-text-3);
+}
+
+/* ---------------- 执行监控（Dialog 约 960 宽） ----------------
+ * ds Dialog 底部固定为「关闭」、头部无 ✕：此处隐藏内置「关闭」，footerExtra 左右分布；✕ 绝对定位到头部右侧。 */
+.dialog:has(.td-mon) {
+  --dialog-w: calc(var(--dialog-w-lg) + var(--space-8) + var(--space-4)); /* 960 */
+  position: relative;
+}
+.dialog:has(.td-mon) .ov-foot {
+  align-items: center;
+  justify-content: space-between;
+}
+.dialog:has(.td-mon) .ov-foot > .btn:first-child {
+  display: none;
+}
+.td-mon__x {
+  position: absolute;
+  top: calc((var(--dialog-pad) * 2 + var(--text-title-lh) - var(--icon-btn-md)) / 2);
+  right: var(--space-4);
+  z-index: 1;
+}
+.td-mon {
+  display: grid;
+  gap: var(--space-4);
+}
+.td-mon__tip {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-subtle);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+.td-mon__h {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.td-mon__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.td-mon__auto {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.td-run {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+}
+.td-run__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.td-run__title {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.td-run__proj {
+  margin-left: auto;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+  white-space: nowrap;
+}
+.td-run__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+.td-run__note {
+  margin: 0;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--status-warning-text);
+}

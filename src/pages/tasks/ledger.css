@@ -1,0 +1,305 @@
+/* 合同台账二级页：仅引用 tokens.css 令牌 */
+
+.ledger-page {
+  gap: var(--space-3);
+}
+/* 工具栏：搜索（320 胶囊）/ chips（仅默认态）/ 导出台账（常驻最右） */
+.ledger-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.ledger-q {
+  position: relative;
+  flex: none;
+  width: calc(var(--table-col-xl) + var(--space-8) + var(--space-4)); /* 400，placeholder 完整显示 */
+}
+.ledger-q .input {
+  height: var(--tb-ctl);
+  padding-right: calc(var(--space-6) + var(--space-1));
+  border-radius: var(--radius-full);
+  border: var(--border-width) solid var(--color-border-soft);
+}
+.ledger-q__clear.btn {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  transform: translateY(-50%);
+}
+.ledger-q .ledger-suggest {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  z-index: var(--z-dropdown);
+  width: calc(var(--space-8) * 8 + var(--space-7)); /* 560 */
+}
+.ledger-bar .ledger-export {
+  margin-left: auto;
+}
+.ledger-bar .ledger-export .btn {
+  height: var(--tb-ctl);
+}
+.ledger-caption,
+.ledger-found {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.ledger-found__clear {
+  color: var(--color-brand-base);
+}
+.ledger-page .filter-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------------- 行内编辑 ---------------- */
+.lg-editable {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: calc(100% + var(--space-4) * 2);
+  height: var(--table-row-h);
+  margin: 0 calc(var(--space-4) * -1);
+  padding: 0 calc(var(--space-4) + var(--space-3)) 0 var(--space-4);
+  text-align: left;
+  border-radius: 0;
+  transition: background-color var(--duration-hover) var(--ease-standard);
+}
+.lg-editable:hover,
+.lg-editable:focus-visible {
+  background: var(--color-bg-hover);
+}
+.lg-editable__pen {
+  position: absolute;
+  right: var(--space-2);
+  width: var(--space-3);
+  height: var(--space-3);
+  color: var(--color-text-3);
+  opacity: 0;
+  transition: opacity var(--duration-hover) var(--ease-standard);
+}
+.lg-editable:hover .lg-editable__pen,
+.lg-editable:focus-visible .lg-editable__pen {
+  opacity: 1;
+}
+.lg-editable.is-saved {
+  background: var(--status-success-bg);
+}
+.lg-editable.is-error {
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-danger);
+}
+.lg-edit {
+  width: 100%;
+}
+.lg-edit .input,
+.lg-edit .combo {
+  width: 100%;
+}
+/* 下拉浮层：fixed 定位（left / top / width 由 EditableCell 按触发器位置写入），不被表格 overflow 裁切 */
+.lg-edit .combo__list.popover {
+  position: fixed;
+  bottom: auto;
+  right: auto;
+}
+
+/* ---------------- 项目文件区（卡片直接放在 canvas 上，无外层容器） ---------------- */
+.lf {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.lf__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.lf__title {
+  font-size: var(--text-title);
+  line-height: var(--text-title-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+.lf__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto; /* 路径面包屑居右 */
+  align-items: center;
+  font-size: var(--text-body-s);
+  color: var(--color-text-1);
+}
+.lf__sep {
+  margin: 0 var(--space-2);
+  color: var(--color-text-3);
+}
+.lf__crumb-link {
+  color: var(--color-text-3);
+}
+.lf__ellipsis {
+  color: var(--color-text-3);
+  cursor: default;
+}
+.lf__crumb-link:hover {
+  color: var(--color-brand-base);
+}
+.lf__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(var(--table-col-lg) - var(--space-6) - var(--space-2)), 1fr)); /* 200 */
+  gap: var(--space-4);
+}
+/* 文件卡：高度由内容决定（20 + 96 + 16 + 22 + 2 + 18 + 8 = 182）、默认透明底；图标 96 居中；标题 / 副标题强制单行、居中 */
+.lf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--detail-gap) var(--space-4) var(--space-2); /* 上 20 / 左右 16 / 下 8；高度由内容决定 ≈ 182 */
+  border: 0; /* 无描边 */
+  border-radius: var(--radius-card);
+  background: transparent; /* 默认背景不透明度 0 */
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+.lf-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-brand-base) 6%, transparent); /* 悬浮：淡淡的主题色 */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-hover) var(--ease-standard);
+}
+.lf-card:hover::after {
+  opacity: 1;
+}
+.lf-card:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-brand-base);
+  outline-offset: var(--border-width-focus);
+}
+.lf-card__art {
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-bottom: var(--space-4); /* 图标 → 标题 16 */
+}
+.lf-card__icon {
+  display: block;
+  width: calc(var(--space-8) + var(--space-6)); /* 96，固定不随类型变化 */
+  height: calc(var(--space-8) + var(--space-6));
+  object-fit: contain;
+}
+.lf-card__name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh); /* 22 */
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.lf-card__sub {
+  display: block;
+  margin-top: calc(var(--space-1) / 2); /* 2 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh); /* 18 */
+  color: var(--color-text-3);
+}
+
+/* ---------------- 预览抽屉 ---------------- */
+.lf-preview__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.lf-preview__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lf-preview__meta {
+  flex: none;
+  margin-right: auto;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-3);
+}
+.lf-preview__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.lf-preview__pdf {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.lf-preview__text {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-text-1);
+}
+.lf-preview__empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-6);
+}
+
+/* 序号单元格左侧紧急竖条：3px、上下各留 6、右圆角 2；绝对定位，不占序号文字空间；随冻结列滚动，hover 不变色 */
+.lg-no {
+  position: relative;
+  display: block;
+}
+.lg-urgent {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--space-3) * -1); /* 序号列左内边距 12（见 contracts.css）：竖条贴行左边缘 */
+  width: calc(var(--border-width) * 3);
+  height: calc(var(--table-row-h) - var(--space-3));
+  border-radius: 0 calc(var(--border-width) * 2) calc(var(--border-width) * 2) 0;
+  transform: translateY(-50%);
+}
+.lg-urgent.is-danger {
+  background: var(--status-danger-fill);
+}
+.lg-urgent.is-warning {
+  background: var(--status-warning-fill);
+}
+
+/* 单选筛选面板：一行一项（radio 16 + 文字 13 + 数量 12 / tertiary；选中 radio 品牌色，来自 ds .check） */
+.tb-menu.ledger-radio {
+  min-width: calc(var(--space-8) * 2 + var(--space-6)); /* 160 */
+  padding: var(--space-1);
+}
+.check.ledger-radio__item {
+  display: flex;
+  width: 100%;
+  height: var(--size-control-md);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-control);
+  font-size: var(--text-body-s);
+}
+.check.ledger-radio__item:hover {
+  background: var(--color-bg-hover);
+}
+.ledger-radio__count {
+  margin-left: auto;
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}

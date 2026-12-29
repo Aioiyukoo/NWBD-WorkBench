@@ -1,0 +1,459 @@
+/* 03 投标确认阶段页：仅引用 tokens.css 令牌 */
+
+/* 页面不滚动：高度 = 视口 − 顶栏 − 内容区上下留白；左右两栏各自滚动 */
+.shell-content:has(.cf) {
+  padding-bottom: var(--space-4);
+}
+.cf {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: calc(100dvh - var(--tb-offset) - var(--tb-h) - var(--space-group) - var(--space-4));
+  min-height: 0;
+}
+.cf-warn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--status-warning-bg);
+  font-size: var(--text-body-s);
+  color: var(--status-warning-text);
+}
+.cf-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--table-col-xl) + var(--space-6) + var(--space-2)); /* 360 */
+  gap: var(--space-4);
+}
+.cf-main {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+.cf-panel {
+  padding: var(--space-4) 0 var(--space-5);
+}
+.cf-h {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+
+/* 任务轨道：复用编制决策 .dec-rail / .dec-step 样式；本页无 Agent 头部 */
+.cf-rail {
+  padding: var(--space-3) var(--space-4);
+}
+/* 卡片 */
+.cf-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+}
+.cf-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.cf-card__extra {
+  margin-left: auto;
+}
+.cf-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.cf-note {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.cf-info,
+.cf-success {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+}
+.cf-info {
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+.cf-success {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  font-weight: var(--weight-medium);
+}
+.cf-info svg,
+.cf-success svg {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin-top: calc((var(--text-body-s-lh) - var(--size-icon)) / 2);
+}
+
+/* ① 上传区 + 文件 chip */
+.cf-drop {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-5) var(--space-4);
+  border: var(--border-width) dashed var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-canvas);
+  text-align: center;
+}
+.cf-drop .btn {
+  margin-top: var(--space-2);
+}
+.cf-drop__icon {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  color: var(--color-text-3);
+}
+.cf-drop__title {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.cf-drop__hint {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.cf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  height: var(--size-control-sm);
+  padding: 0 var(--space-1) 0 var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-canvas);
+  font-size: var(--text-body-s);
+  color: var(--color-text-1);
+}
+.cf-chip__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cf-chip__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  border-radius: var(--radius-full);
+  color: var(--color-text-3);
+}
+.cf-chip__x:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-1);
+}
+.cf-chip__x svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+.cf-result {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: var(--space-4);
+}
+.cf-skel {
+  padding: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-canvas);
+}
+.cf-bids tr:has(.cf-self-mark) > td {
+  background: color-mix(in srgb, var(--color-brand-base) 4%, var(--color-bg-surface));
+}
+.cf-self-mark {
+  font-weight: var(--weight-medium);
+}
+
+/* key-value */
+.cf-kv {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.cf-kv__row {
+  display: grid;
+  grid-template-columns: calc(var(--space-8) + var(--space-6)) minmax(0, 1fr);
+  gap: var(--space-3);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+}
+.cf-kv__row dt {
+  color: var(--color-text-3);
+}
+.cf-kv__row dd {
+  margin: 0;
+  color: var(--color-text-1);
+  word-break: break-word;
+}
+.cf-kv--grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-5);
+}
+/* 投标结果只读：字段标题不换行，标题列加宽以容纳「中标金额（万元）」 */
+.cf-kv--grid .cf-kv__row {
+  grid-template-columns: calc(var(--space-8) * 2) minmax(0, 1fr);
+}
+.cf-kv--grid .cf-kv__row dt {
+  white-space: nowrap;
+}
+.cf-concl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-canvas);
+}
+/* 保存记录：卡片底部、与卡片内容等宽 */
+.cf-concl__save {
+  width: 100%;
+  margin-top: auto;
+}
+.cf-concl__title {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.cf-concl .cf-kv__row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.cf-concl .cf-kv__row dd {
+  text-align: right;
+  font-weight: var(--weight-medium);
+}
+.cf-ended {
+  font-size: var(--text-body-s);
+  color: var(--color-text-3);
+}
+
+/* ② 行内编辑表单 */
+.cf-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+.cf-form__full {
+  grid-column: 1 / -1;
+}
+
+/* ③ 复盘 */
+.cf-review {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* ④ 中标结果确认 */
+.cf-src {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  font-size: var(--text-body-s);
+}
+.cf-src__name {
+  color: var(--color-text-1);
+}
+.cf-src__meta {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.cf-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.cf-box {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  border: var(--border-width) solid var(--color-border-subtle);
+}
+.cf-box__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.cf-box__title {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.cf-box__ops {
+  display: flex;
+  gap: var(--space-2);
+}
+.cf-dir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body-s);
+  color: var(--color-text-2);
+  word-break: break-all;
+}
+.cf-dir svg {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  color: var(--color-text-3);
+}
+.cf-dir__file {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-tag);
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+.cf-gate {
+  display: inline-flex;
+  border-radius: var(--radius-full);
+}
+.cf-gate .tb-btn:disabled,
+.cf-gate .btn:disabled {
+  pointer-events: none;
+}
+
+/* 右栏：开标现场须知（内部滚动） */
+.cf-side {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-container);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+}
+.cf-side__info {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+.cf-side__info dt {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.cf-side__info dd {
+  margin: 0;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-1);
+}
+.cf-side__sec {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border-subtle);
+}
+.cf-side__sec > .btn {
+  justify-self: start;
+}
+.cf-side__title {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.cf-carry {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-1);
+}
+/* 只读清单：小方块 bullet + 右侧出处 */
+.cf-carry li {
+  display: grid;
+  grid-template-columns: var(--space-1) minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+.cf-carry li::before {
+  content: '';
+  align-self: center;
+  width: var(--space-1);
+  height: var(--space-1);
+  border-radius: var(--border-width);
+  background: var(--color-text-3);
+  opacity: 0.45;
+}
+.cf-src-ref {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+  white-space: nowrap;
+}
+.cf-seg {
+  justify-self: start;
+}
+.cf-demo {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+.cf-demo__row {
+  display: grid;
+  grid-template-columns: calc(var(--space-8) + var(--space-2)) minmax(0, 1fr);
+  gap: var(--space-2);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+}
+.cf-demo__row dt {
+  color: var(--color-text-3);
+}
+.cf-demo__row dd {
+  margin: 0;
+  color: var(--color-text-1);
+}
+.cf-demo__row dd .cf-src-ref {
+  margin-left: var(--space-2);
+}
+.cf-demo__note {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-canvas);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-2);
+}
+.cf-demo--status {
+  padding-top: var(--space-3);
+  border-top: var(--border-width) dashed var(--color-border-subtle);
+}
+
+/* ② 投标结果与复盘：两张卡片同一步骤内上下排列 */
+.cf-stack:not([hidden]) {
+  display: grid;
+  gap: var(--space-4);
+}

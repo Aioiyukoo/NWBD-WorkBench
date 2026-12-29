@@ -1,0 +1,58 @@
+/* FilterMenu：仅引用 tokens.css 令牌 */
+/* 触发器：幽灵按钮；生效态只用品牌色文字（无底色、无角标） */
+.fm-trigger.tb-btn.is-on {
+  background: transparent;
+  color: var(--color-brand-base);
+}
+.fm-trigger.tb-btn.is-on:hover {
+  background: var(--color-bg-hover);
+}
+/* 面板：宽 300、内边距 16、圆角 12 */
+.tb-menu.fm-panel {
+  width: calc(var(--table-col-xl) - var(--detail-gap)); /* 300 */
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+}
+.fm-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--size-control-sm);
+  margin-bottom: var(--space-2);
+}
+.fm-panel__title {
+  font-size: var(--text-body-s);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+/* 选项：一行两列，列距 16、行距 4；组间用横向分割线（同排序菜单 .tb-menu__sep），无标题 */
+.fm-panel__group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1) var(--space-4);
+}
+.fm-panel__group + .fm-panel__group {
+  margin-top: var(--tb-menu-pad);
+  padding-top: var(--tb-menu-pad);
+  border-top: var(--border-width) solid var(--color-border-subtle);
+}
+.check.fm-option {
+  height: calc(var(--space-6)); /* 32 */
+  min-width: 0;
+  color: var(--color-text-2);
+}
+.check.fm-option.is-on {
+  color: var(--color-text-1);
+}
+.check.fm-option span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 空结果：空态 + 「清空筛选」 */
+.filter-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}

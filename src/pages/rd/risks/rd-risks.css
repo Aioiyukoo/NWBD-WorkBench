@@ -1,0 +1,7 @@
+/* 研发部 · 风险管理：主按钮靠右；逾期日期 danger */
+.rk-add {
+  margin-left: auto;
+}
+.rk-overdue {
+  color: var(--color-danger);
+}

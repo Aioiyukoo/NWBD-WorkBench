@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="176.542" height="127.995" viewBox="0 0 176.542 127.995">
+  <defs>
+    <linearGradient id="linear-gradient" x1="-5.928" y1="6.741" x2="-5.919" y2="6.741" gradientUnits="objectBoundingBox">
+      <stop offset="0.56" stop-color="#61beec"/>
+      <stop offset="1" stop-color="#2c9ad7"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="-5.924" y1="6.747" x2="-5.924" y2="6.735" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#5ab7e8"/>
+      <stop offset="0.08" stop-color="#57b3e6"/>
+      <stop offset="0.16" stop-color="#50ace0"/>
+      <stop offset="0.27" stop-color="#46a0db"/>
+      <stop offset="0.41" stop-color="#3690d1"/>
+      <stop offset="0.56" stop-color="#2980c8"/>
+      <stop offset="0.68" stop-color="#2177c4"/>
+      <stop offset="0.77" stop-color="#2078c3"/>
+      <stop offset="0.89" stop-color="#1b70bf"/>
+      <stop offset="1" stop-color="#186ebd"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="-11.38" y1="6.747" x2="-11.38" y2="6.735" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#40a3dd"/>
+      <stop offset="0.08" stop-color="#40a3dc"/>
+      <stop offset="0.16" stop-color="#3a9bd8"/>
+      <stop offset="0.27" stop-color="#3b98d6"/>
+      <stop offset="0.41" stop-color="#3690d1"/>
+      <stop offset="0.56" stop-color="#2c86cb"/>
+      <stop offset="0.68" stop-color="#2177c4"/>
+      <stop offset="0.77" stop-color="#2078c3"/>
+      <stop offset="0.89" stop-color="#1b70bf"/>
+      <stop offset="1" stop-color="#186ebd"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-4" x1="-3.629" y1="5.157" x2="-3.628" y2="5.149" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#37a2dc"/>
+      <stop offset="0.66" stop-color="#37a2dc" stop-opacity="0.102"/>
+      <stop offset="1" stop-color="#37a2dc" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient" cx="0.559" cy="0.586" r="2.268" gradientTransform="matrix(0.497, -0.599, -0.089, -0.193, -1.375, 4.051)" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#37a2dc" stop-opacity="0"/>
+      <stop offset="0.21" stop-color="#37a2dc" stop-opacity="0"/>
+      <stop offset="0.51" stop-color="#37a2dc" stop-opacity="0.322"/>
+      <stop offset="0.66" stop-color="#37a2dc" stop-opacity="0.561"/>
+      <stop offset="1" stop-color="#37a2dc" stop-opacity="0.451"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-5" x1="-17.558" y1="14.822" x2="-17.545" y2="14.809" gradientUnits="objectBoundingBox">
+      <stop offset="0.05" stop-color="#98daf4"/>
+      <stop offset="0.95" stop-color="#38a3dc"/>
+    </linearGradient>
+  </defs>
+  <g id="图形部分" transform="translate(0)">
+    <path id="NV底" d="M111.9,91.82l37.3-72.49-17.54-1.82L100.19,76.88,53.63,17.51H35.44v86.26H53.63V43.28l37.2,51.26-4.89,9.23h19.82l.15-.29,14.75-.5Z" fill="url(#linear-gradient)"/>
+    <path id="NV主色" d="M111.9,91.82l37.3-72.49-17.54-1.82L100.19,76.88,53.63,17.51H35.44v86.26H53.63V43.28l37.2,51.26-4.89,9.23h19.82l.15-.29,14.75-.5Z" fill="url(#linear-gradient-2)"/>
+    <path id="NV主色右" d="M111.9,91.82l37.3-72.49-17.54-1.82L100.19,76.88,90.83,94.54l-4.89,9.23h19.82l.15-.29,14.75-.5Z" fill="url(#linear-gradient-3)"/>
+    <path id="NV顶" d="M114.45,94.64l37.3-72.49L134.4,18.54,102,79.7,53.14,20.33H37.23v86.26H55.42V46.1l37.2,51.26-4.89,9.23h19.82l.15-.29,14.75-.5Z" fill="#fff" opacity="0.04"/>
+    <path id="弧形暗" d="M174.62,35.86c-7.73-18.94-37.17-25.8-72-19.12,23.67-2.29,42.48,3.47,47.06,16.24C156.18,51.22,131.26,76.84,94,90.2s-72.79,9.4-79.32-8.84c-2.44-6.78-.51-14.58,4.77-22.39C3.48,75-3.76,92.48,1.92,106.39,12,131,58.81,135.23,106.5,115.75S184.69,60.5,174.62,35.86Z" fill="#06397e"/>
+    <path id="弧形渐变1" d="M174.62,35.86c-7.73-18.94-37.17-25.8-72-19.12,23.67-2.29,42.48,3.47,47.06,16.24C156.18,51.22,131.26,76.84,94,90.2s-72.79,9.4-79.32-8.84c-2.44-6.78-.51-14.58,4.77-22.39C3.48,75-3.76,92.48,1.92,106.39,12,131,58.81,135.23,106.5,115.75S184.69,60.5,174.62,35.86Z" fill="url(#linear-gradient-4)"/>
+    <path id="路径_48" data-name="路径 48" d="M174.62,35.86c-5.33-13.06-21-20.37-41.61-21.47,8.76,2.7,15,7.44,17.38,14.09a19.66,19.66,0,0,1,.24,11.9C149.52,57.64,126.44,78.56,94,90.19c-37.27,13.36-72.79,9.4-79.33-8.83a19.73,19.73,0,0,1-.23-11.9,24.27,24.27,0,0,1,1.47-6.73c-7.78,8.66-13,17.62-15,26.11a26.93,26.93,0,0,0,1.76,13c10.06,24.64,56.88,28.83,104.57,9.36,37.2-15.2,63.95-40.3,69.13-62.31A27,27,0,0,0,174.62,35.86Z" fill="#053e8a"/>
+    <path id="路径_283" data-name="路径 283" d="M174.62,35.86c-5.33-13.06-21-20.37-41.61-21.47,8.76,2.7,15,7.44,17.38,14.09a19.66,19.66,0,0,1,.24,11.9C149.52,57.64,126.44,78.56,94,90.19c-37.27,13.36-72.79,9.4-79.33-8.83a19.73,19.73,0,0,1-.23-11.9,24.27,24.27,0,0,1,1.47-6.73c-7.78,8.66-13,17.62-15,26.11a26.93,26.93,0,0,0,1.76,13c10.06,24.64,56.88,28.83,104.57,9.36,37.2-15.2,63.95-40.3,69.13-62.31A27,27,0,0,0,174.62,35.86Z" fill="url(#radial-gradient)"/>
+    <path id="星" d="M94.52,0l7.32,12.7,12.7,7.3-12.7,7.31L94.52,40,87.21,27.3,74.51,20l12.7-7.31Z" fill="url(#linear-gradient-5)"/>
+  </g>
+</svg>

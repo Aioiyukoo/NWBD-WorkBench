@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g id="filetype-ppt" transform="translate(-108 -99)">
+    <rect id="矩形_6" data-name="矩形 6" width="48" height="48" transform="translate(108 99)" fill="#eaeaea" opacity="0"/>
+    <path id="路径_24" data-name="路径 24" d="M286,52.667V44.333a1.575,1.575,0,0,0-1.667-1.667H257.667A1.575,1.575,0,0,0,256,44.333v8.333L271,56l15-3.333Z" transform="translate(-134 61.999)" fill="#ee6941"/>
+    <path id="路径_25" data-name="路径 25" d="M286,298.667H256V307l15.833,3.333L286,307Z" transform="translate(-134 -184.002)" fill="#d3522b"/>
+    <path id="路径_26" data-name="路径 26" d="M286,512H256v8.333l15,2.5,15-2.5Z" transform="translate(-134 -389.001)" fill="#bd3f18"/>
+    <path id="路径_27" data-name="路径 27" d="M286,725.333H256v8.333a1.575,1.575,0,0,0,1.667,1.667h26.667A1.575,1.575,0,0,0,286,733.666v-8.333Z" transform="translate(-134 -594.001)" fill="#912e10"/>
+    <path id="路径_28" data-name="路径 28" d="M269,256H256v23.333h12.667A2.509,2.509,0,0,0,271,277V258a1.926,1.926,0,0,0-2-2Z" transform="translate(-134 -143.001)" opacity="0.5"/>
+    <path id="路径_29" data-name="路径 29" d="M21.333,236.666H2a1.926,1.926,0,0,1-2-2V215.333a1.926,1.926,0,0,1,2-2H21.5a1.892,1.892,0,0,1,1.833,2v19.5a1.892,1.892,0,0,1-2,1.833Z" transform="translate(112 -102.001)" fill="#bd3f18"/>
+    <path id="路径_30" data-name="路径 30" d="M196.96,320H192v14.4h3.08v-4.96h1.6a5.784,5.784,0,0,0,4.08-1.36,4.51,4.51,0,0,0,1.52-3.52C202.28,321.52,200.48,320,196.96,320Zm-.56,6.96h-1.32v-4.48h1.32c1.68,0,2.52.72,2.52,2.2C198.92,326.24,198.08,326.96,196.4,326.96Z" transform="translate(-72.5 -204.501)" fill="#fff"/>
+  </g>
+</svg>

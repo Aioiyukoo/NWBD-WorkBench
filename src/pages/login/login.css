@@ -1,0 +1,236 @@
+/* 登录页：独立全屏（无侧栏 / 顶栏）；仅引用 tokens.css 令牌 */
+.login {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'brand .'
+    'copy main'
+    'foot main';
+  min-height: 100dvh;
+  padding: var(--space-6) 7vw;
+  /* 左侧 Logo / 文案 / 版权共用一条固定小边距竖线（右侧登录卡位置不变） */
+  padding-left: clamp(var(--space-5), 2.5vw, var(--space-7));
+  background: var(--color-bg-canvas) url('/images/log_bg.png') left bottom / cover no-repeat; /* 主体光带在左下，右半留白给登录卡 */
+  overflow-x: hidden;
+}
+.login__brand {
+  grid-area: brand;
+}
+.login__logo {
+  display: block;
+  height: var(--size-control-sm);
+  width: auto;
+}
+/* 左侧三行文案：左上偏中，与 Logo 左对齐 */
+.login__copy {
+  grid-area: copy;
+  align-self: center;
+  display: grid;
+  gap: var(--space-3);
+  transform: translateY(calc((var(--space-6) + var(--space-7)) * -1)); /* 高于正中 80（32 + 48） */
+}
+/* 层级：主标题（hero 50）> 副标（body 14）> 角标（caption 12） */
+.login__eyebrow {
+  margin: 0;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-2);
+}
+.login__sub {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-text-2);
+}
+.login__title {
+  margin: 0;
+  font-size: var(--text-hero);
+  line-height: var(--text-hero-lh);
+  font-weight: var(--weight-semibold); /* 规范允许的最粗字重 600（禁止 700） */
+  color: var(--color-text-1);
+  white-space: nowrap;
+}
+.login__title-em {
+  color: var(--color-brand-base); /* 仅一个词用品牌色，不做渐变字 */
+}
+.login__foot {
+  grid-area: foot;
+  align-self: end;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+/* 右侧登录卡：垂直居中 */
+.login__main {
+  grid-area: main;
+  align-self: center;
+  display: flex;
+  justify-content: flex-end;
+}
+.login-card {
+  display: grid;
+  gap: var(--space-5);
+  width: var(--login-card-w);
+  max-width: 100%;
+  padding: var(--space-7) var(--space-6) var(--space-5);
+  border-radius: var(--radius-container);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-popover);
+}
+.login-card__head {
+  display: grid;
+  gap: var(--space-1);
+  text-align: center;
+}
+.login-card__title {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-title-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+.login-card__sub {
+  margin: 0;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+.login-card__switch {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--color-border-subtle);
+}
+.login-view {
+  display: grid;
+  gap: var(--space-3);
+}
+.login-view--qr {
+  justify-items: center;
+  text-align: center;
+}
+.login-view--qr .login-card__switch {
+  width: 100%;
+}
+.login-view--account {
+  gap: var(--space-4);
+}
+.login-view__lead {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-text-1);
+}
+.login-view__hint {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+  text-align: center;
+}
+/* 二维码块 */
+.login-qr {
+  position: relative;
+  width: var(--login-qr);
+  height: var(--login-qr);
+}
+.login-qr__box {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--neutral-0);
+  cursor: pointer;
+}
+.login-qr__box:disabled {
+  cursor: default;
+}
+.login-qr__box:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring);
+  outline-offset: var(--border-width-focus);
+}
+.login-qr__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--color-text-1);
+}
+.login-qr__mask {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--color-bg-surface) 90%, transparent);
+}
+.login-qr__mask-text {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+/* 密码：右侧眼睛按钮叠在输入框内 */
+.login-pwd {
+  position: relative;
+}
+.login-pwd .input {
+  padding-right: calc(var(--input-padding-x) + var(--size-icon-lg) + var(--space-1));
+}
+.login-pwd__eye {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  transform: translateY(-50%);
+}
+.login-submit {
+  width: 100%;
+}
+
+/* < 1100：隐藏左侧文案，背景图减弱，登录卡水平居中 */
+@media (max-width: 1099px) {
+  .login {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'brand'
+      'main'
+      'foot';
+    background-position: center bottom;
+  }
+  .login::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-bg-canvas) 45%, transparent);
+    pointer-events: none;
+  }
+  .login > * {
+    position: relative;
+  }
+  .login__copy {
+    display: none;
+  }
+  .login__main {
+    justify-content: center;
+  }
+}
+/* < 560：卡片左右各 16、宽度 100% */
+@media (max-width: 559px) {
+  .login {
+    padding: var(--space-5) var(--space-4);
+  }
+  .login-card {
+    width: 100%;
+    padding: var(--space-6) var(--space-4) var(--space-4);
+  }
+}
