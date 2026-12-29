@@ -39,3 +39,9 @@
   font-size: var(--text-body);
   color: var(--color-text-2);
 }
+/* 卡片无底色无描边，内容直接落在页面背景上 */
+.rdh .rdh-card {
+  background: transparent;
+  border: 0;
+  padding-inline: 0;
+}
