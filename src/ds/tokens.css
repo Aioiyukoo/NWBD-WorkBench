@@ -1,0 +1,517 @@
+/*
+ * Kaolin Design System · tokens
+ * 唯一主题：浅色。本文件是全站唯一允许出现 hex / px 字面量的位置。
+ * 分层：基础色阶 → 语义令牌 → 组件令牌。
+ */
+
+/* v2.3 字体：全部自托管（public/fonts），不依赖外部 CDN；font-display: swap */
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/NotoSansSC-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/NotoSansSC-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans SC';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/NotoSansSC-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/Inter-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Inter-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'D-DIN';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/D-DIN-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/JetBrainsMono-400.woff2') format('woff2');
+}
+
+/* 滚动条淡入淡出用的可动画属性 */
+@property --sb-alpha {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---------- 基础色阶 · 中性 ---------- */
+  --neutral-0: #ffffff; /* v1.0 定义 */
+  --neutral-25: #fbfcfd; /* v1.0 定义 */
+  --neutral-50: #f7f8fa; /* v1.0 定义 */
+  --neutral-100: #f1f5f9; /* v1.0 定义 */
+  --neutral-900: #0f172a; /* v1.0 定义 */
+  --neutral-1000: #1e293b; /* 主按钮悬停 */ /* v1.0 定义 */
+
+  /* ---------- 基础色阶 · 品牌 ---------- */
+  --blue-50: #eef3ff; /* v1.0 定义 */
+  --blue-200: #c7d7fe; /* v1.0 定义 */
+  --blue-600: #2b5ce6; /* v1.0 定义 */
+  --blue-700: #2450cc; /* v1.0 定义 */
+  --blue-800: #1e45b3; /* v1.0 定义 */
+
+  /* ---------- 背景 / 表面 ---------- */
+  --color-bg-canvas: var(--neutral-50); /* v1.0 定义 */
+  --color-bg-table-header: #e8edf5; /* 本项目新增，待回流 Kaolin · 表头色带，比业务页面底色 #F1F5F9 深一档 */
+  --color-bg-sidebar: var(--neutral-25); /* v1.0 定义 · 与 canvas、surface 各差 1 档 */
+  --color-bg-surface: var(--neutral-0); /* v1.0 定义 */
+  --color-bg-overlay: var(--neutral-0); /* v1.0 定义 */
+  --color-bg-hover: var(--neutral-100); /* v1.0 定义 */
+  --color-bg-pressed: rgba(15, 23, 42, 0.06); /* v1.0 定义 */
+  --color-bg-inverse: var(--neutral-900); /* v1.0 定义 */
+  --color-bg-mask: color-mix(in srgb, var(--color-bg-inverse) 45%, transparent); /* v2.9 替换 · 弹窗 / 抽屉遮罩，唯一一层 */
+  --color-bg-mask-light: rgba(15, 23, 42, 0.06); /* v1.8 定义 · 侧栏浮层轻遮罩 */
+
+  /* ---------- 文字 ---------- */
+  --color-text-1: #0f172a; /* v1.1 替换 · 17.85:1 */
+  --color-text-2: #475569; /* v1.1 替换 · 7.58:1（canvas 7.13） */
+  --color-text-3: #5f6e82; /* v2.4 替换 · canvas 4.89:1 / surface 5.20:1 */
+  --color-text-link: var(--color-brand-base); /* 本项目追加 · 文字链接色，待回流 Kaolin（见 docs/DS-TODO.md） */
+  --color-text-link-hover: color-mix(in srgb, var(--color-brand-base) 82%, #000); /* 本项目追加 · 文字链接悬停，待回流 Kaolin */
+  --color-text-4: #94a3b8; /* v1.1 替换 · 仅禁用态 */
+  --color-text-inverse: #ffffff; /* v1.0 定义 */
+
+  /* ---------- 品牌（链接 / 焦点 / 选中 / 图表主序列，不用于主按钮填充） ---------- */
+  --color-brand-base: var(--blue-600); /* v1.0 定义 */
+  --color-brand-hover: var(--blue-700); /* v1.0 定义 */
+  --color-brand-active: var(--blue-800); /* v1.0 定义 */
+  --color-brand-subtle-bg: var(--blue-50); /* v1.0 定义 */
+  --color-brand-border: var(--blue-200); /* v1.0 定义 */
+  --color-text-on-brand: #ffffff; /* v1.0 定义 · 5.56:1 */
+  --color-focus-ring: var(--blue-600); /* v1.0 定义 */
+
+  /* ---------- 主行动（黑胶囊） ---------- */
+  --color-primary-bg: var(--neutral-900); /* v1.0 定义 */
+  --color-primary-bg-hover: var(--neutral-1000); /* v1.0 定义 */
+  --color-primary-text: #ffffff; /* v1.0 定义 */
+
+  /* ---------- 边框 ---------- */
+  --color-border-subtle: rgba(15, 23, 42, 0.06); /* v1.1 替换 · 分隔线 */
+  --color-border: #7f8fa5; /* v1.1 替换 · 控件边界 3.29:1（指定值 #94a3b8 仅 2.56:1，已加深） */
+  --color-border-strong: #64748b; /* v1.1 替换 · 控件悬停边界 */
+  --color-border-control: #b0becf; /* 本项目新增，待回流 Kaolin · 仅表单控件（.input / 内嵌标签表单外框）默认待机描边，比 --color-border 浅；hover / focus / error 不变 */
+  --color-border-soft: color-mix(in srgb, var(--color-border) 20%, transparent); /* 本项目新增，待回流 Kaolin · canvas 上的白色搜索框描边（表单输入框不用） */
+
+  /* ---------- 状态 · 三层（v1.2） ----------
+   * fill：识别（圆点、色条、图表序列），两两 ΔE00 ≥ 15，不受 4.5:1 限制
+   * text：可读，≥ 4.5:1（白底 / canvas / 10% 淡底）
+   * bg：分组，fill 10%，不承载信息
+   */
+  --status-success-fill: #16a34a; /* v1.2 定义 */
+  --status-success-text: #156b3e; /* v1.0 定义 · 6.55:1 */
+  --status-success-bg: rgba(22, 163, 74, 0.1); /* v1.2 定义 */
+  --status-warning-fill: #f59e0b; /* v1.2 定义 */
+  --status-warning-text: #a35200; /* v1.0 定义 · 5.58:1 */
+  --status-warning-bg: rgba(245, 158, 11, 0.1); /* v1.2 定义 */
+  --status-danger-fill: #ef4444; /* v1.2 定义 */
+  --status-danger-text: #c8321e; /* v1.0 定义 · 5.34:1 */
+  --status-danger-bg: rgba(239, 68, 68, 0.1); /* v1.2 定义 */
+  --status-info-fill: #3b82f6; /* v1.2 定义 */
+  --status-info-text: #004ca0; /* v1.0 定义 · 8.26:1 */
+  --status-info-bg: rgba(59, 130, 246, 0.1); /* v1.2 定义 */
+  --status-neutral-fill: #94a3b8; /* v1.2 定义 */
+  --status-neutral-text: var(--color-text-2); /* v1.2 定义 · 7.58:1 */
+  --status-neutral-bg: rgba(148, 163, 184, 0.1); /* v1.2 定义 */
+  --status-processing-fill: #06b6d4; /* v1.2 定义 */
+  --status-processing-text: #0e7490; /* v1.2 定义 · 5.36:1（新增：此前无对应文字色） */
+  --status-pending-fill: #8b5cf6; /* v1.2 定义 */
+  --status-pending-text: #6d28d9; /* v1.2 定义 · 7.10:1（新增：此前无对应文字色） */
+
+  /* 兼容别名：控件错误态等沿用 */
+  --color-success: var(--status-success-text); /* v1.2 替换 */
+  --color-success-bg: var(--status-success-bg); /* v1.2 替换 */
+  --color-warning: var(--status-warning-text); /* v1.2 替换 */
+  --color-warning-bg: var(--status-warning-bg); /* v1.2 替换 */
+  --color-danger: var(--status-danger-text); /* v1.2 替换 */
+  --color-danger-bg: var(--status-danger-bg); /* v1.2 替换 */
+  --color-danger-hover: #a8281a; /* v1.0 定义 */
+  --color-info: var(--status-info-text); /* v1.2 替换 */
+  --color-info-bg: var(--status-info-bg); /* v1.2 替换 */
+  --color-neutral-tag-bg: var(--neutral-100); /* v1.0 定义 */
+  --color-online: var(--status-success-fill); /* v1.2 替换 */
+
+  /* ---------- 图表序列（v1.3）：按序取用，同一图表不跳号；不与状态 fill 混用 ---------- */
+  --chart-series-1: #2b5ce6; /* v1.3 定义 · 蓝 L*44.1 */
+  --chart-series-2: #ec4899; /* v1.3 定义 · 粉 L*56.8 */
+  --chart-series-3: #84cc16; /* v1.3 定义 · 黄绿 L*74.9 */
+  --chart-series-4: #f97316; /* v1.3 定义 · 橙 L*63.7 */
+  --chart-series-5: #7c3aed; /* v1.3 定义 · 紫 L*43.4 */
+  --chart-series-6: #0ea5e9; /* v1.3 定义 · 天蓝 L*64.1 */
+  --chart-series-7: #64748b; /* v1.3 定义 · 石板灰 L*48.3 */
+  --chart-series-8: #14b8a6; /* v1.3 定义 · 青绿 L*67.4 */
+  --chart-grid: var(--color-border-subtle); /* v1.3 定义 · 仅水平网格 */
+  --chart-zero: var(--color-border); /* v1.3 定义 · 负值时的零线 */
+  /* 本项目追加 · 报表数据可视化色板（仅图表用，不复用为状态色），待回流 Kaolin（见 docs/DS-TODO.md） */
+  --chart-1: #2b5ce6;
+  --chart-2: #22c55e;
+  --chart-3: #f59e0b;
+  --chart-4: #06b6d4;
+  --chart-5: #ef4444;
+  --chart-6: #8b5cf6;
+  --chart-7: #94a3b8;
+  --chart-8: #ec4899;
+  --chart-9: #84cc16;
+  --chart-10: #cbd5e1;
+  --master-list-min: 260px; /* 本项目追加 · 主从布局列表列最小宽，待回流 Kaolin（见 docs/DS-TODO.md） */
+  --master-list-max: 300px; /* 本项目追加 · 主从布局列表列最大宽，待回流 Kaolin */
+  /* 本项目追加 · FormField inline 变体（待回流 Kaolin，见 docs/DS-TODO.md 第 92 条） */
+  --field-label-max-width: 96px; /* 本项目追加 · inline 标签列上限；超出折行（≤ 2 行），仍放不下整表回退 top */
+  --field-label-width: var(--field-label-max-width); /* 本项目追加 · inline 标签列宽，由表单容器（InlineForm）按最长标签写入 */
+  /* 本项目追加 · Upload 四变体（待回流 Kaolin，见 docs/DS-TODO.md 第 93 条） */
+  --upload-single-h: 160px; /* 本项目追加 · 单图 / 单文件上传框高 */
+  --upload-thumb: 96px; /* 本项目追加 · 多图上传方格边长 */
+  --upload-col-min: 320px; /* 本项目追加 · 多文件列表最小列宽 */
+  --color-bg-lightbox: color-mix(in srgb, var(--color-bg-inverse) 88%, transparent); /* 本项目追加 · 图片放大遮罩 */
+  --z-lightbox: 700; /* 本项目追加 · 图片放大层，位于弹窗之上 */
+  /* 本项目追加 · 登录页（待回流 Kaolin，见 docs/DS-TODO.md 第 99 条） */
+  --login-card-w: 400px; /* 本项目追加 · 登录卡宽 */
+  --login-qr: 172px; /* 本项目追加 · 钉钉二维码块边长 */
+  --text-hero: 50px; /* 本项目追加 · 登录页主标题（用户确认的第六档，仅限登录页） */
+  --text-hero-lh: 64px; /* 本项目追加 */
+  --chart-axis-text: var(--color-text-3); /* v1.3 定义 · 轴标签 12px */
+  --chart-legend-swatch: 8px; /* v1.3 定义 */
+  --chart-legend-radius: 2px; /* v1.3 定义 */
+
+  /* ---------- 阴影 ---------- */
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.03), 0 4px 16px rgba(16, 24, 40, 0.04); /* v1.1 替换 · e1 */
+  --shadow-popover: 0 2px 6px rgba(16, 24, 40, 0.04), 0 12px 32px rgba(16, 24, 40, 0.06); /* v1.1 替换 · e2 */
+  --shadow-modal: 0 8px 24px rgba(16, 24, 40, 0.06), 0 32px 64px rgba(16, 24, 40, 0.1); /* v1.1 替换 · e3 */
+  --shadow-raised: var(--shadow-card); /* v1.1 替换 · 同 e1 */
+
+  /* ---------- 页头 sticky 毛玻璃（全站唯一 backdrop-filter） ---------- */
+  --phead-glass-bg: rgba(255, 255, 255, 0.85); /* v1.5 定义 */
+  --tb-h: 56px; /* v2.2 定义 · 顶栏恒定高度 */
+  --tb-ctl: 36px; /* v2.2 定义 · 顶栏内控件统一高度（正文输入框仍为 40） */
+  --tb-pad-y: 10px; /* v2.2 定义 · (56 − 36) / 2 */
+  --tb-offset: calc(var(--grid-margin) - var(--tb-pad-y)); /* v2.4 替换 · 14 = 页面边距 24 − 10：控件可见内容距内容区顶部 = 页面边距 */
+  --tb-pad-x-fallback: 24px; /* v2.2 定义 · 容器无页面边距时补的左右内边距 */
+  --tb-gap: 16px; /* v2.2 定义 · 左右两侧最小间隔 */
+  --tb-blur-max: 24px; /* v2.2 定义 · 背景模糊上限 */
+  --tb-ctl-pad-x: 12px; /* v2.2 定义 */
+  --tb-ctl-font: var(--text-body-s); /* v2.2 定义 */
+  --tb-ctl-icon: 16px; /* v2.2 定义 */
+  --tb-ctl-icon-gap: var(--icon-gap); /* v2.5 替换 */
+  --tb-action-gap: 8px; /* v2.2 定义 */
+  --tb-divider-h: 20px; /* v2.2 定义 · 分组竖线 */
+  --tb-divider-mx: 4px; /* v2.2 定义 */
+  --tb-title-font: var(--text-title); /* v2.2 定义 · 一级标题 16/600 */
+  --tb-back-gap: 12px; /* v2.2 定义 · 返回按钮与面包屑 */
+  --tb-crumb-font: var(--text-body-s); /* v2.2 定义 */
+  --tb-crumb-gap: 4px; /* v2.2 定义 */
+  --tb-crumb-max: 140px; /* v2.2 定义 · 单项最宽 */
+  --tb-crumb-pad-x: 4px; /* v2.2 定义 */
+  --tb-ellipsis: 28px; /* v2.2 定义 · ⋯ 按钮 / 搜索清除按钮 */
+  --tb-search-w: 224px; /* v2.2 定义 */
+  --tb-badge-min: 18px; /* v2.2 定义 · 筛选数字角标 */
+  --tb-menu-offset: 6px; /* v2.2 定义 · 菜单距按钮 */
+  --tb-menu-min: 168px; /* v2.2 定义 */
+  --tb-menu-pad: 4px; /* v2.2 定义 */
+  --tb-menu-item-pad-y: 8px; /* v2.2 定义 */
+  --tb-menu-item-pad-x: 10px; /* v2.2 定义 */
+  --tb-pop-w: 260px; /* v2.2 定义 · 辅助信息浮层 */
+  --tb-filter-w: 280px; /* v2.2 定义 · 筛选弹层 */
+  --tb-pop-pad: 16px; /* v2.2 定义 */
+  --tb-filter-group-gap: 12px; /* v2.2 定义 */
+  --tb-filter-chip-gap: 6px; /* v2.2 定义 */
+  --tb-tab-h: 36px; /* v2.2 定义 · 下划线选项卡 */
+  --tb-tab-gap: 24px; /* v2.2 定义 */
+  --tb-tab-font: var(--text-body); /* v2.2 定义 */
+  --tb-press-scale: 0.97; /* v2.2 定义 · 主按钮按下 */
+
+  /* ---------- 字体（v2.3 替换） ---------- */
+  --font-sans: 'Source Han Sans SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; /* v2.4 替换 · 中文、英文与全部界面文案 */
+  --font-num: 'D-DIN', sans-serif; /* v2.4 替换 · 仅展示类数字，禁止用于中文；D-DIN 只有 Regular */
+  --font-num-tab: Inter, sans-serif; /* v2.4 替换 · 仅用于表格、金额、倒计时等需要等宽的数字（配合 tabular-nums） */
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace; /* v2.3 替换 · ID、路径、代码 */
+
+  /* 字阶：五档，每档四项（字号 / 行高 / 字重 / 字距），不得新增第六档 */
+  --text-caption: 12px; /* v2.3 定义 · 图例、tooltip、时间戳 */
+  --text-caption-lh: 18px; /* v2.3 定义 */
+  --text-body-s: 13px; /* v2.3 定义 · 控件内文字、表格、面包屑 */
+  --text-body-s-lh: 20px; /* v2.3 定义 · 1.54 */
+  --text-body: 14px; /* v2.3 定义 · 正文、列表主信息、选项卡 */
+  --text-body-lh: 22px; /* v2.3 定义 · 1.57 */
+  --text-title: 16px; /* v2.4 替换 · 页面 / 卡片 / 弹窗标题（区块标题用 --text-title-s） */
+  --text-title-lh: 24px; /* v2.3 定义 */
+  --text-title-s: 14px; /* v2.4 定义 · 区块标题；与 --text-body 同属 14 档 */
+  --text-title-s-lh: 22px; /* v2.4 定义 */
+  --text-display: 28px; /* v2.3 定义 · KPI 大数字、大屏读数 */
+  --text-display-lh: 32px; /* v2.3 定义 · 配 --font-num 时可压到 1.1 */
+  --text-display-weight: 500; /* v2.4 替换 · 600 仅用于容器标题 */
+  --text-display-tracking: -0.02em; /* v2.3 定义 · 唯一允许的负字距 */
+
+  --weight-regular: 400; /* v2.4 替换 · Regular */
+  --weight-medium: 500; /* v2.4 替换 · Medium */
+  --weight-semibold: 600; /* v2.4 替换 · Semibold，仅容器标题；不使用 700 */
+
+  /* ---------- 间距（锁定） ---------- */
+  --space-1: 4px; /* v1.0 定义 */
+  --space-2: 8px; /* v1.0 定义 */
+  --space-3: 12px; /* v1.0 定义 */
+  --space-4: 16px; /* v1.0 定义 */
+  --space-5: 24px; /* v1.0 定义 */
+  --space-6: 32px; /* v1.0 定义 */
+  --space-7: 48px; /* v1.0 定义 */
+  --space-8: 64px; /* v1.0 定义 */
+
+  /* ---------- 留白分级（语义） ---------- */
+  --space-page: 40px; /* v2.4 替换 · 大区块之间、页面底部留白；页面左右边距改用 --grid-margin */
+  --space-section: var(--space-5); /* v1.1 定义 · 工具栏与表格、卡片组之间 */
+  --space-group: var(--space-4); /* v1.1 定义 · 卡片之间、字段之间 */
+  --space-card-gap: var(--space-2); /* 卡片列表间距 8；本项目新增，待回流 Kaolin（见 docs/DS-TODO.md） */
+  --space-item: var(--space-3); /* v1.1 定义 · 行内、控件与标签之间 */
+
+  /* ---------- 圆角（锁定） ---------- */
+  --radius-xs: 4px; /* v1.0 定义 */
+  --radius-control: 8px; /* v1.0 定义 */
+  --radius-card: 12px; /* v1.0 定义 */
+  --radius-container: 16px; /* v1.0 定义 · 外层容器 */
+  --radius-tag: 6px; /* v1.1 定义 · 标签、分段项 */
+  --radius-full: 999px; /* v1.0 定义 */
+
+  /* ---------- 描边与通用尺寸 ---------- */
+  --border-width: 1px; /* v1.0 定义 */
+  --border-width-focus: 2px; /* v1.0 定义 */
+  --focus-offset: 2px; /* v1.0 定义 */
+  --size-icon: 16px; /* v2.5 替换 · 图标三档之一（默认） */
+  --size-icon-md: 20px; /* v2.5 定义 · 图标 20 */
+  --size-icon-lg: 24px; /* v2.5 定义 · 图标 24 */
+  --icon-stroke: 1.5; /* v2.5 定义 · 线宽统一，不随尺寸变化 */
+  --icon-gap: 6px; /* v2.5 定义 · 图标与文字间距 */
+  --icon-tile: 24px; /* v2.5 定义 · 图标容器（浅色块 / 实心块） */
+  --icon-tile-tint: 8%; /* v2.5 定义 · 浅色块底色 = 语义色 8% */
+  --icon-btn-tb: var(--tb-ctl); /* v2.5 定义 · 纯图标按钮 · 顶栏 36 */
+  --icon-btn-md: var(--size-control-md); /* v2.5 定义 · 纯图标按钮 · 内容区 32 */
+  --icon-btn-row: 24px; /* v2.5 定义 · 纯图标按钮 · 表格行内 24 */
+  /* 图标容器语义色：上限 6 个，全部引用现有色板（不新增色值）；fg = 同色相深色，base = 实色 */
+  --tile-brand-fg: var(--color-brand-active); /* v2.5 定义 */
+  --tile-brand-base: var(--color-brand-base); /* v2.5 定义 */
+  --tile-success-fg: var(--status-success-text); /* v2.5 定义 */
+  --tile-success-base: var(--status-success-fill); /* v2.5 定义 */
+  --tile-warning-fg: var(--status-warning-text); /* v2.5 定义 */
+  --tile-warning-base: var(--status-warning-fill); /* v2.5 定义 */
+  --tile-danger-fg: var(--status-danger-text); /* v2.5 定义 */
+  --tile-danger-base: var(--status-danger-fill); /* v2.5 定义 */
+  --tile-processing-fg: var(--status-processing-text); /* v2.5 定义 */
+  --tile-processing-base: var(--status-processing-fill); /* v2.5 定义 */
+  --tile-pending-fg: var(--status-pending-text); /* v2.5 定义 */
+  --tile-pending-base: var(--status-pending-fill); /* v2.5 定义 */
+  --list-row-selected-bg: color-mix(in srgb, var(--color-brand-base) var(--icon-tile-tint), transparent); /* v2.6 定义 · 选中 = 品牌色 8% */
+  /* v2.9 弹窗 / 抽屉 / 横幅 */
+  --duration-mask: var(--duration-hover); /* v2.9 定义 · 遮罩淡入 120 */
+  --dialog-w-sm: 480px; /* v2.9 定义 */
+  --dialog-w-md: 640px; /* v2.9 定义 */
+  --dialog-w-lg: 880px; /* v2.9 定义 */
+  --dialog-radius: var(--radius-container); /* v2.9 定义 · 16 */
+  --dialog-pad: var(--space-5); /* v2.9 定义 */
+  --dialog-gap-v: 96px; /* v2.9 定义 · 长内容最大高 = 视口 − 96 */
+  --dialog-media-gap-v: 160px; /* v2.9 定义 · 多媒体最大高 = 视口 − 160 */
+  --drawer-w-sm: 480px; /* v2.9 定义 */
+  --drawer-w-md: 640px; /* v2.9 定义 */
+  --drawer-w-lg: 720px; /* v2.9 定义 */
+  --drawer-h-md: 60vh; /* v2.9 定义 */
+  --drawer-h-lg: 80vh; /* v2.9 定义 */
+  --drawer-h-max: 90vh; /* v2.9 定义 */
+  --drawer-shift-x: 24px; /* v2.9 定义 · 右侧抽屉进入位移（页面级转场） */
+  --drawer-shift-y: 32px; /* v2.9 定义 · 底部抽屉进入位移（页面级转场） */
+  --banner-tint: 8%; /* v2.9 定义 · 底色 = 状态色 8% */
+  /* v2.10 超大弹窗 / 带步骤弹窗 / 步骤条 */
+  --mega-inset: var(--space-5); /* v2.10 定义 · 四边距视口 24 */
+  --mega-head-h: 56px; /* v2.10 定义 */
+  --mega-foot-h: 64px; /* v2.10 定义 */
+  /* v2.11 信息反馈：气泡 / 全局提醒 / 站内通知 */
+  --tooltip-max-w: 240px; /* v2.11 定义 */
+  --tooltip-pad-y: var(--icon-gap); /* v2.11 定义 · 6 */
+  --tooltip-pad-x: var(--space-2); /* v2.11 定义 · 8 */
+  --tooltip-gap: var(--icon-gap); /* v2.11 定义 · 与触发元素间距 6 */
+  --gnotice-top: 48px; /* v2.11 定义 · 全局提醒距视口顶 */
+  --gnotice-gap: var(--space-2); /* v2.11 定义 · 堆叠间距 8 */
+  --gnotice-min-w: 240px; /* v2.11 定义 */
+  --gnotice-max-w: 480px; /* v2.11 定义 */
+  --gnotice-h: 44px; /* v2.11 定义 · 单行 */
+  --gnotice-h-2: 64px; /* v2.11 定义 · 双行 */
+  --inotice-top: var(--space-4); /* v2.11 定义 · 站内通知距顶 16 */
+  --inotice-right: var(--space-5); /* v2.11 定义 · 距右 24 */
+  --inotice-w: 360px; /* v2.11 定义 */
+  --inotice-shift-x: var(--space-4); /* v2.11 定义 · 从右侧 16 滑入 */
+  /* v2.12 详情页 / Agent 面板 */
+  --detail-tab-h: 44px; /* v2.12 定义 · 详情页标签高 */
+  --detail-gap: 20px; /* v2.12 定义 · 字段间距、行间距、时间线条目间距 */
+  --detail-label-gap: var(--space-1); /* v2.12 定义 · 字段标签与值 4 */
+  --detail-group-gap: var(--space-5); /* v2.12 定义 · 字段组间 24 */
+  --detail-row-h: 44px; /* v2.12 定义 · 关联 / 附件行高 */
+  --timeline-dot: 8px; /* v2.12 定义 */
+  --avatar-xs: 20px; /* v2.12 定义 · 字段内人员头像 */
+  --agent-head-h: 56px; /* v2.12 定义 */
+  --agent-input-min: var(--size-control-lg); /* v2.12 定义 · 40 */
+  --agent-input-max: 160px; /* v2.12 定义 */
+  --agent-msg-max: 85%; /* v2.12 定义 · 用户消息最大宽 */
+  --agent-gap-same: var(--space-3); /* v2.12 定义 · 同类型消息间距 12 */
+  --agent-gap-cross: var(--detail-gap); /* v2.12 定义 · 跨类型消息间距 20 */
+  --agent-empty-tile: 48px; /* v2.12 定义 · 空态图标色块 */
+  --agent-fab: 48px; /* v2.12 定义 · 悬浮球 */
+  --agent-fab-offset: var(--space-5); /* v2.12 定义 · 距右、距下 24 */
+  --detail-aside-offset: calc(var(--detail-tab-h) + var(--border-width) + var(--space-4)); /* v2.16 定义 · 面板顶对齐主区首块内容（标签页高 + 底线 + 间距） */
+  /* v2.18 日期选择浮层 */
+  --dp-cell-w: 40px; /* v2.18 定义 · 日历单元格宽（7 列 = 280） */
+  --dp-cell-h: 36px; /* v2.18 定义 · 日历单元格高 */
+  --dp-pad: var(--space-4); /* v2.18 定义 · 浮层内边距 16 */
+  --dp-month-gap: var(--space-6); /* v2.18 定义 · 区间双月之间 32 */
+  --agent-sticky-top: calc(var(--tb-offset) + var(--tb-h) + var(--space-group)); /* v2.12 定义 · 面板固定位置（顶栏下方） */
+  /* v2.14 表格密度 / 文件预览器 / 判定面板 / 审核页 */
+  --size-dot: 6px; /* v1.0 定义 */
+  --size-control-sm: 28px; /* v1.0 定义 · 按钮 */
+  --size-control-md: 32px; /* v1.0 定义 · 按钮 */
+  --size-control-lg: 40px; /* v1.0 定义 · 按钮 */
+  --size-brand: 72px; /* v2.0 替换 · LOGO 区，与顶栏展开态对齐 */
+  --brand-hit: 40px; /* v2.0 定义 · 折叠态 LOGO 热区 */
+  --table-check-w: 48px; /* v1.5 定义 · 复选列 */
+  --pager-h: 56px; /* v1.5 定义 · 卡片内分页 */
+  --size-swatch: 96px; /* v1.0 定义 · 展示用 */
+
+  /* ---------- 组件令牌 · 表单 ---------- */
+  --input-h-compact: 32px; /* v1.0 定义 */
+  --input-h-default: 40px; /* v1.0 定义 */
+  --input-h-comfortable: 48px; /* v1.0 定义 */
+  --input-padding-x: 12px; /* v1.0 定义 */
+  --input-font: var(--text-body-s); /* v2.3 替换 · 控件内文字 13 */
+  --input-radius: var(--radius-control); /* v1.0 定义 */
+  --label-font: var(--text-body-s); /* v1.0 定义 */
+  --label-leading: var(--text-body-s-lh); /* v2.3 替换 */
+  --label-weight: var(--weight-regular); /* 本项目修改（原 --weight-medium 500，用户要求统一降一档），待回流 Kaolin · 仅表单标签使用 */
+  --form-label-gap: var(--space-2); /* v1.1 替换 · 6 → 8 */
+  --form-field-gap: var(--space-group); /* v1.1 替换 */
+
+  /* ---------- 组件令牌 · 标签 ---------- */
+  --tag-h: 24px; /* v1.0 定义 */
+  --tag-font: var(--text-body-s); /* v1.0 定义 */
+  --tag-padding-x: var(--space-2); /* v1.0 定义 */
+
+  /* ---------- 组件令牌 · 卡片 ---------- */
+  --card-padding: var(--space-4); /* v1.0 定义 */
+  --card-radius: var(--radius-card); /* v1.0 定义 */
+  --progress-h: 4px; /* v1.1 替换 */
+  --avatar-md: 32px; /* v1.0 定义 */
+
+  /* ---------- 组件令牌 · 表格 ---------- */
+  --table-row-h: 44px; /* v1.0 定义 */
+  --table-head-h: 40px; /* v1.0 定义 */
+  --table-col-xs: 96px; /* v3.0 定义 · 列宽档位：状态、短列 */
+  --table-col-sm: 128px; /* v3.0 定义 · 列宽档位：编号、负责人 */
+  --table-col-md: 176px; /* v3.0 定义 · 列宽档位：时间、金额 */
+  --table-col-lg: 240px; /* v3.0 定义 · 列宽档位：短描述 */
+  --table-col-xl: 320px; /* v3.2 定义 · 列宽档位：主信息列（可冻结） */
+  --table-scrollbar-h: 8px; /* v3.2 定义 · 表格横向滚动条高度（常显，滚动条全局规则的例外） */
+  --table-col-fill-min: 200px; /* v3.1 定义 · fill 列最小宽度；固定列总宽 + 本值 > 容器宽时横向滚动并冻结 */
+  --table-col-check: var(--table-check-w); /* v3.0 定义 · 勾选列 48（组件固定） */
+  --table-col-actions: 96px; /* v3.0 定义 · 操作列（组件固定） */
+  --table-primary-gap: 6px; /* v3.0 定义 · 主信息单元格主副文案间距 */
+  --table-frozen-shadow: linear-gradient(to right, var(--color-border-subtle), transparent), linear-gradient(to right, var(--color-border-subtle), transparent); /* v3.0 定义 · 冻结列滚动阴影：两层 border-subtle 渐隐，宽 --space-2（8），不新增颜色值 */
+
+  /* ---------- 滚动条 ---------- */
+  --scrollbar-size: 6px; /* v1.0 定义 */
+  --scrollbar-thumb: rgba(0, 0, 0, 0.18); /* v1.0 定义 */
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.28); /* v1.0 定义 */
+  --scrollbar-delay-in: 200ms; /* v1.0 定义 */
+  --scrollbar-delay-out: 800ms; /* v1.0 定义 */
+
+  /* ---------- 动效（v2.7 替换）：四条曲线 + 预设时长；只允许以下组合 ---------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* v2.7 替换 · 反馈、展开、页面切换 */
+  --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1); /* v2.7 定义 · 弹层进入、数据高亮 */
+  --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15); /* v2.7 定义 · 弹层退出 */
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1); /* v2.7 替换 · 仅强调进入，时长可到 --duration-emphasized */
+  --duration-hover: 120ms; /* v2.7 定义 · hover / focus 反馈 · standard */
+  --duration-expand: 200ms; /* v2.7 定义 · 展开 / 收起 · standard */
+  --duration-enter: 200ms; /* v2.7 定义 · 弹层进入 · decelerate */
+  --duration-exit: 150ms; /* v2.7 定义 · 弹层退出 · accelerate */
+  --duration-page: 250ms; /* v2.7 定义 · 页面 / 路由切换 · standard */
+  --duration-shimmer: 1400ms; /* v2.7 定义 · 骨架扫光循环 · linear */
+  --duration-highlight: 600ms; /* v2.7 定义 · 数据更新高亮 · decelerate */
+  --duration-emphasized: 300ms; /* v2.7 定义 · 强调进入上限 · emphasized */
+  --shift-enter-y: var(--space-2); /* v2.7 定义 · 位移上限 8 */
+  --scale-enter: 0.98; /* v2.7 定义 · 弹窗进入缩放 */
+  /* 加载阈值 */
+  --loading-dim: 0.6; /* v2.7 定义 · 局部刷新时内容区透明度 */
+  --progress-h-thin: var(--border-width-focus); /* v2.7 定义 · 局部刷新顶部进度条 2 */
+
+  /* ---------- 渐变（v2.7）：只允许四种，色值全部派生自现有色板 ---------- */
+  --gradient-brand: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-base) 90%, var(--neutral-0)), var(--color-brand-base)); /* v2.7 定义 · 强调块 */
+  --gradient-surface: linear-gradient(180deg, var(--blue-50), var(--neutral-50)); /* v2.7 定义 · 首页顶部、空状态容器 */
+  --gradient-shimmer: linear-gradient(120deg, transparent, color-mix(in srgb, var(--neutral-0) 70%, transparent), transparent); /* v2.7 定义 · 骨架扫光 */
+  --gradient-glow: radial-gradient(circle, color-mix(in srgb, var(--color-brand-base) 8%, transparent), transparent 70%); /* v2.7 定义 · 仅大屏与首页装饰 */
+
+  --shift-popover-y: 4px; /* v1.0 定义 */
+  --opacity-disabled: 0.4; /* v1.0 定义 */
+
+  /* ---------- 栅格 ---------- */
+  --grid-columns: 24; /* v1.0 定义 */
+  --grid-gutter: 16px; /* v1.0 定义 */
+  --grid-margin: var(--space-5); /* v2.4 替换 · 页面左右边距 24（与栅格表公式一致） */
+  --content-max: 1680px; /* v2.4 定义 · constrained：内容区（边距内）超过此宽时居中，两侧均分剩余空间 */
+  --sidebar-width: 240px; /* v1.0 定义 */
+  --sidebar-collapsed: 72px; /* v2.0 定义 · 折叠宽统一 72 */
+  --sidebar-duration: var(--duration-emphasized); /* v2.7 替换 · 强调进入上限 300 */
+  --sidebar-peek-duration: var(--duration-expand); /* v2.7 替换 */
+
+  /* ---------- 层级 ---------- */
+  --z-sticky: 10; /* v1.0 定义 */
+  --z-sticky-head: 50; /* v1.5 替换 · sticky 页头 / 吸底操作条 */
+  --z-dropdown: 100; /* v1.0 定义 */
+  --z-modal: var(--z-dialog); /* v2.9 替换 · 兼容旧名 */
+  /* v2.9 浮层秩序：Drawer < Dialog/Confirm < 站内通知 < 全局提醒 < Tooltip（规范值 50/60/75/80/90 ×10，置于页面层之上） */
+  --z-drawer: 500; /* v2.9 定义 */
+  --z-dialog: 600; /* v2.9 定义 */
+  --z-drawer-stacked: 610; /* v2.10 定义 · 超大弹窗之上的抽屉 */
+  --z-notification: 750; /* v2.9 定义 · 站内通知（下一轮） */
+  --z-alert: 800; /* v2.9 定义 · 全局提醒（下一轮） */
+  --z-tooltip: 900; /* v2.9 定义 */
+}
+
+/* ================= 运行时变量（由代码写入或按容器计算，不在 :root 中声明值） =================
+ * --tb-p：顶栏滚动进度 0–1，由 pages/shell/TopBar.tsx 用 style.setProperty 写入；
+ *         驱动顶栏背景层透明度、模糊与底线（p = min(1, scrollTop / 14)）。未注册为 @property，避免改变现有过渡行为。
+ * --page-inline：页面左右边距，在 .shell-main 的直接子元素上按 cqw 计算（见 styles/pages.css），后代继承同一数值。
+ * 时长说明：信息气泡延迟、全局提醒 / 站内通知停留、加载延迟阈值等时长以组件常量为准
+ *         （lib/feedback.tsx、components/Skeleton），本文件不登记对应令牌。 */
+@property --page-inline {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}

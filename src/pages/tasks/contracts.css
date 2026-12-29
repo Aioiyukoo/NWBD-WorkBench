@@ -1,0 +1,338 @@
+/* 合同管理分区：仅引用 tokens.css 令牌 */
+.contracts {
+  display: grid;
+  gap: var(--space-4) var(--space-5); /* 行距 16、列距 24 */
+  min-width: 0;
+}
+
+/* 催款提醒：暖浅底（status-warning-bg），与冷灰页面区分 */
+.ct-remind {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--detail-gap);
+  border-radius: var(--radius-card);
+  background: var(--status-warning-bg);
+}
+.ct-remind__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.ct-remind__icon {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  color: var(--status-warning-text);
+}
+.ct-remind__title {
+  flex: none;
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--status-warning-text);
+}
+.ct-remind__sub {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ct-remind__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ct-remind__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-1);
+}
+.ct-remind__item .pcard__tag {
+  flex: none;
+}
+.ct-remind__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 合同项目 */
+.ct-projects {
+  display: grid;
+  gap: var(--space-4);
+}
+.ct-projects__actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+/* 文字 + 箭头按钮（展开 ▾ / 展开明细 ⌄）：箭头在文字后 */
+.ct-toggle .btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.ct-toggle svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+/* 合同卡：整卡为链接（品牌 35% 描边 hover 沿用 .pcard）；展开按钮 hover 为 4% 叠加（ghost 按钮 = --color-bg-hover） */
+.ct-card {
+  cursor: pointer;
+}
+.ct-card .pcard__info {
+  align-items: center;
+}
+.ct-card__toggle.btn {
+  margin: calc((var(--text-body-s-lh) - var(--size-control-md)) / 2) 0;
+}
+.ct-card__note {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-3);
+}
+
+/* 节点 + 详情 4 列栅格：列宽相等、左边缘一致；进度数字在步骤行右端（顶部对齐节点行） */
+.ct-grid.pstep {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex: 1;
+  min-width: 0;
+}
+.ct-grid .pstep__item,
+.ct-grid .pstep__item:last-child {
+  width: auto;
+  flex: none;
+  min-width: 0;
+}
+.ct-card .pcard__steps {
+  align-items: flex-start;
+  gap: 0; /* 步骤区与右侧进度暗印之间不留间距 */
+}
+.ct-card .pcard__progress {
+  margin-top: calc((var(--size-icon-md) + var(--text-caption-lh) - var(--text-display)) / 2);
+}
+/* 展开详情：每列起点与上方节点圆左边缘对齐；淡入 150ms，无高度动画；四列不等高属正常 */
+.ct-col {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4) var(--space-5) 0 0;
+  border-top: var(--border-width) solid var(--color-border-subtle);
+  animation: fade-in var(--duration-exit) var(--ease-standard);
+}
+/* 一行：标签左（64）/ 值右；行高 28、行距 4 */
+.ct-kv {
+  display: grid;
+  grid-template-columns: var(--space-8) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-2);
+  min-height: calc(var(--space-6) - var(--space-1)); /* 28 */
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+}
+.ct-kv dt {
+  color: var(--color-text-3);
+  white-space: nowrap;
+}
+.ct-kv dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-1);
+}
+/* 金额 + 小状态标签（高 18 / 12）+ 日期（12 / tertiary），同一行，间距 6 */
+.ct-amount {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(var(--space-1) * 1.5);
+}
+.ct-mini {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--space-5) - var(--space-1) - var(--border-width-focus)); /* 18 */
+  padding: 0 calc(var(--space-1) * 1.5);
+  border-radius: var(--radius-xs);
+  background: var(--neutral-100);
+  color: var(--color-text-2);
+  font-size: var(--text-caption);
+  line-height: 1;
+}
+.ct-mini.is-done {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+.ct-amount__date {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+
+/* ---------------- 台账搜索建议（二级页） ---------------- */
+.ledger-suggest {
+  width: min(100%, calc(var(--space-8) * 8 + var(--space-7))); /* 560 */
+  margin: 0;
+  padding: var(--space-1);
+  list-style: none;
+  border-radius: var(--radius-card);
+  background: var(--color-bg-overlay);
+  box-shadow: var(--shadow-popover);
+  animation: fade-in var(--duration-exit) var(--ease-standard);
+}
+.ledger-suggest__item {
+  display: grid;
+  gap: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.ledger-suggest__item.is-active {
+  background: var(--color-bg-hover);
+}
+.ledger-suggest__name {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-text-1);
+}
+.ledger-suggest__sub {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.ledger-hl {
+  background: transparent;
+  color: var(--color-brand-base);
+}
+
+/* 全部台账二级页 */
+.ledger-page {
+  grid-template-columns: minmax(0, 1fr); /* 防止 83 列把轨道撑开，保证表格横向滚动与冻结 */
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.ledger-page__chips {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ---------------- 台账 83 列表格：表头角标 + pin / lock ---------------- */
+/* 表头右侧预留 20 放图标；图标用 opacity 显隐（不用 display），无文字位移 */
+/* 表头：--color-bg-table-header 色带 + 1px border-subtle 下边框 + secondary / 500；右侧 32 = 图标槽 20 + 常规 12 */
+.lg-table .table th {
+  padding-right: calc(var(--space-3) + var(--size-icon-md));
+  background: var(--color-bg-table-header);
+  box-shadow: inset 0 calc(var(--border-width) * -1) 0 var(--color-border-subtle);
+  color: var(--color-text-2);
+  font-weight: var(--weight-medium);
+}
+/* 冻结表头同色；最后一个冻结列同时保留右侧分隔线 */
+.lg-table .table--frozen th.is-frozen {
+  background: var(--color-bg-table-header);
+}
+.lg-table .table--frozen th.is-frozen-edge {
+  box-shadow:
+    inset 0 calc(var(--border-width) * -1) 0 var(--color-border-subtle),
+    inset calc(var(--border-width) * -1) 0 0 var(--color-border-subtle);
+}
+/* 27 个右对齐列：单元格右内边距 32，数字右缘与表头文字右缘对齐 */
+.lg-table .table td.is-num {
+  padding-right: calc(var(--space-3) + var(--size-icon-md));
+}
+/* 序号列（首列、无 pin）：48 宽内收紧内边距为 左 12 / 右 4 */
+.lg-table .table th:first-child,
+.lg-table .table td:first-child {
+  padding-left: var(--space-3);
+  padding-right: var(--space-1);
+}
+/* 序号列宽 48：仅在台账表格内把 xs 档指向已有间距令牌 --space-7（只有序号列使用 xs） */
+.lg-table {
+  --table-col-xs: var(--space-7);
+}
+.lg-th {
+  display: inline-flex;
+  align-items: baseline;
+  gap: calc(var(--space-1) / 2);
+  max-width: 100%;
+  white-space: nowrap;
+}
+.lg-th__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lg-src {
+  flex: none;
+  font-size: var(--text-caption);
+  line-height: 1;
+  color: var(--color-text-3);
+  cursor: help;
+}
+/* 冻结 / 取消后新位置列头 150ms 品牌色 6% 淡底高亮（覆盖整个表头单元格） */
+.lg-th.is-flash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-brand-base) 6%, transparent);
+  pointer-events: none;
+  animation: ledger-flash var(--duration-exit) var(--ease-standard) forwards;
+}
+@keyframes ledger-flash {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.lg-pin {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3); /* 表头右侧 12 */
+  display: grid;
+  place-items: center;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  border-radius: var(--radius-xs);
+  color: var(--color-text-3);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity var(--duration-hover) var(--ease-standard);
+}
+.lg-pin svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+/* 未冻结：hover / focus-visible 时出现；已冻结：品牌色常显；序号：lock 常显 */
+.lg-table th:hover .lg-pin,
+.lg-pin:focus-visible,
+.lg-pin.is-on,
+.lg-pin.is-lock {
+  opacity: 1;
+}
+.lg-pin.is-on {
+  color: var(--color-brand-base);
+}
+.lg-pin.is-lock {
+  cursor: default;
+}
+button.lg-pin:hover {
+  background: var(--color-bg-hover);
+}
+.lg-cell {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

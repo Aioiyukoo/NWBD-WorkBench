@@ -1,0 +1,10 @@
+{
+  "description": "Provides a streamlined project framework setup enabling developers to quickly initiate projects without predefined content, enhancing workflow efficiency.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

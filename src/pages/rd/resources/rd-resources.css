@@ -1,0 +1,320 @@
+/* 研发部 · 资源视图（只引用 tokens.css 令牌） */
+.rs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 防止宽表把网格轨道撑开，保证表格在容器内横向滚动 / 冻结列 */
+  gap: var(--space-4);
+  min-width: 0;
+}
+/* KPI：沿用统计报表 .rp-kpi；逾期 > 0 danger、超载 > 0 warning */
+.rp-kpi.is-danger .rp-kpi__num {
+  color: var(--color-danger);
+}
+.rp-kpi.is-warning .rp-kpi__num {
+  color: var(--color-warning);
+}
+
+/* KPI 卡：左 = 图标块（44 = 40 + 4，由现有令牌组合；圆角 card 12），右 = 文字列（label / value / 进度轨）；整体垂直居中 */
+.rs-kpi {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-4);
+}
+.rs-kpi__ico {
+  display: grid;
+  place-items: center;
+  width: calc(var(--size-control-lg) + var(--space-1));
+  height: calc(var(--size-control-lg) + var(--space-1));
+  border-radius: var(--radius-card);
+}
+.rs-kpi__ico svg {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+}
+.rs-kpi__body {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.rs-kpi__body .rp-kpi__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rs-kpi__ico.is-info {
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+.rs-kpi__ico.is-success {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+.rs-kpi__ico.is-neutral {
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-text);
+}
+.rs-kpi__ico.is-warning {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+.rs-kpi__ico.is-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+.rs-kpi__track {
+  height: var(--space-1);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-canvas);
+  overflow: hidden;
+}
+.rs-kpi__track.is-none {
+  visibility: hidden;
+}
+.rs-kpi__track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.rs-kpi__track.is-info > span {
+  background: var(--status-info-fill);
+}
+.rs-kpi__track.is-success > span {
+  background: var(--status-success-fill);
+}
+
+/* 工具行：与研发项目页同一 .bidding__bar（搜索 + 筛选 / 排序幽灵按钮 + 重置） */
+.rs-bar {
+  align-items: center;
+}
+
+/* 表格：与市场部合同台账同一套（ds 表格卡片；表头 table-header 色带 + subtle 下边线 + secondary / 500） */
+.rs-tbl .table th,
+.rs-dlg .table th {
+  background: var(--color-bg-table-header);
+  box-shadow: inset 0 calc(var(--border-width) * -1) 0 var(--color-border-subtle);
+  color: var(--color-text-2);
+  font-weight: var(--weight-medium);
+}
+.rs-tbl {
+  scroll-margin-top: calc(var(--tb-offset) + var(--tb-h) + var(--space-3));
+}
+.rs-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-7) 0;
+}
+.rs-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+
+/* ---------------- 人员资源详情 Dialog（约 1024 宽，最大高 90vh） ----------------
+ * ds Dialog 头部无 ✕、底部固定「关闭」：隐藏底部，✕ 绝对定位到头部右侧（同执行监控弹窗）。 */
+.dialog:has(.rs-dlg) {
+  --dialog-w: calc(var(--dialog-w-lg) + var(--space-8) * 6 + var(--space-2) * 2); /* 1280：日历格更宽 */
+  max-height: 90vh;
+  position: relative;
+}
+.dialog:has(.rs-dlg) .ov-foot {
+  display: none;
+}
+.rs-dlg {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--dialog-pad);
+}
+.rs-dlg__x {
+  position: absolute;
+  top: calc((var(--dialog-pad) * 2 + var(--text-title-lh) - var(--icon-btn-md)) / 2);
+  right: var(--space-4);
+  z-index: 1;
+}
+.rs-dlg__release {
+  margin-left: var(--space-3);
+  font-size: var(--text-body-s);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-3);
+}
+.rs-dlg__tabs {
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+}
+
+/* 资源日历：周一起始，7 列 × 6 行；格线用 1px gap 透出 subtle 底色 */
+.rs-cal {
+  display: grid;
+  gap: var(--space-3);
+}
+.rs-cal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rs-cal__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.rs-cal__title {
+  min-width: calc(var(--space-8) + var(--space-6));
+  text-align: center;
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.rs-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--border-width);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--color-border-subtle);
+  overflow: hidden;
+}
+.rs-cal__wk {
+  padding: var(--space-2);
+  background: var(--color-bg-table-header);
+  text-align: center;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+.rs-cal__cell {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  min-height: calc(var(--space-8) + var(--space-5));
+  padding: var(--space-2);
+  background: var(--color-bg-surface); /* 空闲 */
+  min-width: 0;
+}
+.rs-cal__cell.is-weekend {
+  background: var(--color-bg-hover); /* 周末 */
+}
+.rs-cal__cell.is-other {
+  color: var(--color-text-4); /* 非本月灰显 */
+}
+.rs-cal__cell.has-task {
+  background: var(--color-brand-subtle-bg); /* 有任务：品牌浅底 + 左侧品牌小条 */
+}
+.rs-cal__cell.is-overdue {
+  background: var(--status-danger-bg); /* 逾期任务：danger */
+}
+.rs-cal__cell.is-other.has-task,
+.rs-cal__cell.is-other.is-overdue {
+  opacity: 0.6;
+}
+.rs-cal__d {
+  justify-self: start;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-full);
+  font-size: var(--text-body-s);
+  line-height: 1;
+  color: inherit;
+}
+.rs-cal__cell:not(.is-other) .rs-cal__d {
+  color: var(--color-text-1);
+}
+.rs-cal__d.is-today {
+  background: var(--color-success); /* 今天：日期数字 success 绿底 */
+  color: var(--color-text-inverse);
+}
+.rs-cal__cell:not(.is-other) .rs-cal__d.is-today {
+  color: var(--color-text-inverse);
+}
+.rs-cal__tasks {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.rs-cal__tasks li {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-1);
+}
+/* 任务左侧的小状态竖线：进行中 品牌 / 已完成 success / 逾期 danger（同一天多个任务各自一条） */
+.rs-cal__tasks li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.rs-cal__bar {
+  flex: none;
+  width: calc(var(--space-1) / 2 + var(--border-width));
+  height: var(--text-caption-lh);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-base);
+}
+.rs-cal__tasks li.is-done .rs-cal__bar {
+  background: var(--color-success);
+}
+.rs-cal__tasks li.is-overdue .rs-cal__bar {
+  background: var(--color-danger);
+}
+.rs-cal__tasks li.is-overdue {
+  color: var(--color-danger);
+}
+.rs-cal__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rs-cal__tasks li.rs-cal__more {
+  color: var(--color-text-3);
+}
+.rs-cal__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-2);
+}
+.rs-cal__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.rs-cal__sw {
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: var(--radius-xs);
+  border: var(--border-width) solid var(--color-border-subtle);
+}
+.rs-cal__sw.is-task {
+  background: var(--color-brand-subtle-bg);
+  border-color: var(--color-brand-base);
+}
+.rs-cal__sw.is-today {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+.rs-cal__sw.is-free {
+  background: var(--color-bg-surface);
+}
+.rs-cal__sw.is-weekend {
+  background: var(--color-bg-hover);
+}
+.rs-cal__sw.is-overdue {
+  background: var(--status-danger-bg);
+  border-color: var(--color-danger);
+}

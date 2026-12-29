@@ -1,0 +1,4 @@
+/* 研发部 · 变更管理：发起变更弹窗加宽到 880（ds FormDialog 的 lg 档宽度，局部覆盖 md） */
+.dialog:has(.chg-form) {
+  --dialog-w: var(--dialog-w-lg);
+}

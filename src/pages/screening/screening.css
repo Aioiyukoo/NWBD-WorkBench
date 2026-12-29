@@ -1,0 +1,624 @@
+/* 01 筛选报名阶段页：仅引用 tokens.css 令牌；骨架沿用编制决策 .dec / .dec-body / .dec-chat */
+.shell-content:has(.sc) {
+  padding-bottom: var(--space-4);
+}
+/* 主体：左任务区（flex 1）+ 右对话 360；< 1400 对话收起，主体只剩左区 */
+.sc-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--table-col-xl) + var(--space-6) + var(--space-2)); /* 360 */
+  gap: var(--space-4);
+}
+.sc-body.is-narrow {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* 左区：检索条（通栏）→ 列表 | 详情（各自滚动）→ 底部固定操作条（通栏） */
+.sc-left {
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.sc-fs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.sc-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(var(--master-list-min), 22vw, var(--master-list-max)) minmax(0, 1fr); /* 列表 260–300 · 详情吃满剩余宽度；侧栏展开 + 对话展开时可收窄，不溢出到对话栏下 */
+  gap: var(--space-4);
+}
+.sc-listpane {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.sc-listpane .sc-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none; /* 隐藏滚动条，保留滚动 */
+  align-content: start; /* 列表撑满列高时行不被拉伸，卡片间距保持 8 */
+}
+.sc-list--empty {
+  display: grid;
+  place-items: center;
+}
+.sc-detailpane {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.sc-detail-empty {
+  flex: 1;
+  place-items: center;
+}
+/* 项目详情：标题行 + 项目名 / 标签 = 卡片上半部，sticky 于详情区顶部；下半部卡片接续（无上边、无上圆角） */
+.sc-detail__sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: none;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-bottom-color: var(--color-border-subtle);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--color-bg-surface);
+}
+.sc-detail {
+  margin-top: calc(var(--space-4) * -1); /* 抵消详情区 gap，与上半部相接 */
+  border-top: 0;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+.sc-detailpane > .sc-detail {
+  flex: none;
+}
+.sc-detailpane > .sc-card {
+  flex: none;
+}
+.sc-done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  font-size: var(--text-body-s);
+  font-weight: var(--weight-medium);
+}
+.sc-done svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+/* 卡片 */
+.sc-card {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+  min-width: 0;
+}
+.sc-card__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: var(--size-control-md);
+}
+.sc-card__extra {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.sc-h {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+.sc-sub {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-2);
+}
+.sc-meta {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+
+/* 状态条 */
+.sc-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-canvas);
+  font-size: var(--text-body-s);
+  color: var(--color-text-2);
+}
+.sc-status__temp {
+  color: var(--color-text-link);
+  font-weight: var(--weight-medium);
+}
+.sc-status__end {
+  margin-left: auto;
+  color: var(--color-text-3);
+}
+
+/* 项目列表 */
+.sc-list-head {
+  display: grid;
+  gap: var(--space-1);
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+}
+/* 列宽 260 时一行放下 4 个计数 tab：字号 12、间距收紧、不折行 */
+.sc-tabs {
+  gap: var(--space-3);
+  white-space: nowrap;
+}
+.sc-tabs button {
+  height: var(--size-control-md);
+  font-size: var(--text-caption);
+}
+.sc-tabs button[aria-selected='true'] {
+  font-weight: var(--weight-semibold);
+}
+.sc-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-item {
+  display: grid;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+  text-align: left;
+  transition: border-color var(--duration-hover) var(--ease-standard), background var(--duration-hover) var(--ease-standard);
+}
+.sc-item:hover {
+  border-color: var(--color-border-strong);
+}
+.sc-item.is-selected {
+  border-color: var(--color-brand-base);
+  background: color-mix(in srgb, var(--color-brand-base) 4%, var(--color-bg-surface));
+}
+.sc-item__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.sc-item__name {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.sc-item__meta {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+.sc-item__meta--3 {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.sc-empty {
+  padding: var(--space-5) 0;
+  text-align: center;
+  font-size: var(--text-body-s);
+  color: var(--color-text-3);
+}
+
+/* 项目详情 */
+.sc-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.sc-title__name {
+  font-size: var(--text-title);
+  line-height: var(--text-title-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+  margin-right: var(--space-1);
+}
+.sc-callout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--st-bg);
+  color: var(--color-text-1);
+  font-size: var(--text-body-s);
+  font-weight: var(--weight-medium);
+}
+.sc-callout svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  color: var(--st-text);
+}
+.sc-callout__note {
+  color: var(--st-text);
+}
+.sc-fields {
+  display: grid;
+  margin: 0;
+}
+.sc-field {
+  display: grid;
+  grid-template-columns: calc(var(--space-8) * 2) minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-2) 0;
+  border-top: var(--border-width) solid var(--color-border-subtle);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+}
+.sc-field:first-child {
+  border-top: 0;
+}
+.sc-field dt {
+  color: var(--color-text-3);
+}
+.sc-field dd {
+  margin: 0;
+  color: var(--color-text-1);
+}
+.sc-field__src {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* 报名生成 */
+.sc-mats {
+  display: grid;
+  gap: var(--space-2);
+}
+.sc-mats ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-sources {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-5);
+  font-size: var(--text-body-s);
+  color: var(--color-text-2);
+}
+.sc-diff {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--status-warning-bg);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-1);
+}
+.sc-diff > svg {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin-top: calc(var(--space-1) / 2);
+  color: var(--status-warning-text);
+}
+.sc-diff__item {
+  margin-right: var(--space-3);
+}
+.sc-mat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: var(--border-width) solid var(--color-border-subtle);
+}
+.sc-mat:first-child {
+  border-top: 0;
+}
+.sc-mat__dot {
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--st-fill);
+}
+.sc-mat__text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: calc(var(--space-1) / 2);
+}
+.sc-mat__name {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.sc-mat__desc {
+  font-size: var(--text-body-s);
+  color: var(--color-text-3);
+}
+
+/* 底部固定操作条 */
+.sc-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-card);
+}
+.sc-bar__text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: calc(var(--space-1) / 2);
+}
+.sc-bar__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.sc-bar__title svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  color: var(--status-success-text);
+}
+.sc-bar__hint {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.sc-gate {
+  display: inline-flex;
+}
+
+/* 对话：标题下副说明 */
+.sc-chat__titles {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.sc-chat__sub {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+
+/* 审核导出弹窗 */
+.sc-review {
+  display: grid;
+  gap: var(--space-4);
+}
+.sc-info {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--status-info-bg);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-1);
+}
+.sc-info > svg {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin-top: calc(var(--space-1) / 2);
+  color: var(--status-info-text);
+}
+.sc-review__name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  color: var(--color-text-1);
+}
+.sc-review__no {
+  color: var(--color-text-3);
+}
+.sc-note {
+  margin: 0;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+
+/* 抓取来源弹窗：每条前加文件图标小方块 */
+.sc-srclist {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-srclist li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  color: var(--color-text-1);
+}
+.sc-srclist__mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  border-radius: var(--radius-control);
+  background: var(--color-brand-subtle-bg);
+  color: var(--color-brand-base);
+}
+.sc-srclist__mark svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+/* 列表项：名称与状态不挤压状态标签；第三行窄宽可折两行 */
+.sc-item__name {
+  flex: 1;
+  min-width: 0;
+}
+.sc-item__row .status {
+  flex: none;
+}
+/* 资料行状态标签不折 */
+.sc-mat .status {
+  flex: none;
+  white-space: nowrap;
+}
+.sc-listpane .sc-list::-webkit-scrollbar {
+  display: none;
+}
+/* 操作条：吸附在详情区底部（sticky），滚动时始终可见；在内容流内，最后一项可完整滚出 */
+.sc-detailpane > .sc-bar {
+  flex: none;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  box-shadow: 0 calc(var(--space-1) * -1) var(--space-4) color-mix(in srgb, var(--color-bg-inverse) 4%, transparent);
+}
+
+/* 项目列表卡片：四层（名称 + 紧迫 / 编号 · 采购单位 / 预算 & 报名截止 / 平台 + 阶段） */
+.sc-listpane .sc-item {
+  gap: var(--space-2); /* 内边距与圆角沿用现有列表项 */
+}
+.sc-listpane .sc-item__row {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.sc-listpane .sc-item__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-listpane .sc-item__row .status {
+  white-space: nowrap;
+}
+.sc-item__sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-2);
+}
+.sc-item__stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+}
+.sc-item__stat {
+  display: grid;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-canvas); /* 灰底、无描边 */
+}
+.sc-item__label {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.sc-item__value {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+  white-space: nowrap;
+}
+.sc-due--danger {
+  color: var(--status-danger-text);
+}
+.sc-due--warning {
+  color: var(--status-warning-text);
+}
+.sc-due--info {
+  color: var(--color-text-1);
+}
+.sc-item__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* 阶段靠右 */
+  gap: var(--space-2);
+}
+.sc-item__platform {
+  min-width: 0;
+  display: flex;
+}
+.sc-item__platform .tag {
+  display: block; /* inline-flex 下文字省略不生效，改块级以支持省略号 */
+  line-height: var(--tag-h);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 平台：ds Tag（中性），不换行 */
+.sc-item__platform .tag {
+  white-space: nowrap;
+}
+.sc-item__progress {
+  flex: none;
+  white-space: nowrap;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+/* 卡片右下角：保留 = 绿（阶段）/ 待定 = 黄（原因）/ 剔除 = 红（原因） */
+.sc-progress--keep {
+  color: var(--status-success-text);
+}
+.sc-progress--pending {
+  color: var(--status-warning-text);
+}
+.sc-progress--drop {
+  color: var(--status-danger-text);
+}

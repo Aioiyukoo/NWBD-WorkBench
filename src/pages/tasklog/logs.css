@@ -1,0 +1,305 @@
+/* 任务日志：仅引用 tokens.css 令牌 */
+.lg {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-page);
+}
+.tl-intro {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* 说明文字已去掉：计数与导出保持靠右 */
+  gap: var(--space-3);
+}
+.tl-intro__text {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-body-s);
+  color: var(--color-text-3);
+}
+.tl-intro__count {
+  font-size: var(--text-body-s);
+  color: var(--color-text-2);
+}
+.tl-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.tl-search {
+  flex: none;
+  width: calc(var(--table-col-xl) - var(--size-control-lg)); /* 280 */
+  max-width: 100%;
+}
+.tl-search .input {
+  border-radius: var(--radius-full);
+  border-color: var(--color-border-soft);
+}
+.tl-proj {
+  flex: none;
+  width: calc(var(--table-col-lg) - var(--space-5)); /* 216 */
+}
+
+/* 日志表：直接铺在页面背景上（同合同台账），表头用台账色带 */
+.tl-list {
+  display: grid;
+  min-width: 0;
+}
+.tl-table .table th {
+  background: var(--color-bg-table-header);
+  box-shadow: inset 0 calc(var(--border-width) * -1) 0 var(--color-border-subtle);
+  color: var(--color-text-2);
+  font-weight: var(--weight-medium);
+}
+
+/* 表格：行高约 56、整行可点 */
+.tl-table tbody tr {
+  cursor: pointer;
+}
+.tl-table tbody td {
+  height: calc(var(--space-7) + var(--space-2)); /* 56 */
+}
+.tl-2l {
+  display: grid;
+  min-width: 0;
+}
+.tl-2l__main {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.tl-2l__sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.tl-result {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.tl-result .status {
+  flex: none;
+}
+.tl-output {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: var(--size-icon-lg);
+  border-radius: var(--radius-xs);
+  font-size: var(--text-body-s);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-link);
+}
+.tl-output__text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tl-output:hover {
+  color: var(--color-text-link-hover);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.tl-output:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-brand-base);
+  outline-offset: var(--border-width-focus);
+}
+
+/* 详情抽屉 */
+.tl-dtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.tl-dtitle .tag {
+  font-family: var(--font-num-tab);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+}
+.tl-detail {
+  display: grid;
+  gap: var(--space-5);
+}
+.tl-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--st-bg);
+}
+.tl-banner__icon {
+  flex: none;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  color: var(--st-text);
+}
+.tl-banner__title {
+  font-size: var(--text-body);
+  line-height: var(--size-icon-md);
+  font-weight: var(--weight-medium);
+  color: var(--st-text);
+}
+.tl-banner__sub {
+  margin-top: var(--space-1);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+.tl-sec {
+  display: grid;
+  gap: var(--space-3);
+}
+.tl-sec__title {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.tl-kv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+}
+.tl-kv--full {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tl-kv__row {
+  display: grid;
+  grid-template-columns: calc(var(--space-8) + var(--space-2)) minmax(0, 1fr);
+  gap: var(--space-3);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+}
+.tl-kv__row dt {
+  color: var(--color-text-3);
+  white-space: nowrap;
+}
+.tl-kv__row dd {
+  margin: 0;
+  color: var(--color-text-1);
+  word-break: break-word;
+}
+.tl-preview {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-7);
+}
+
+/* 导出日志：位于搜索行最右侧 */
+.tl-tools__export {
+  margin-left: auto;
+}
+
+/* 起止时间：M/D HH:mm 至 M/D HH:mm */
+.tl-range {
+  white-space: nowrap;
+}
+.tl-range__sep {
+  margin: 0 var(--space-2);
+  color: var(--color-text-3);
+}
+
+/* 资料成果抽屉 */
+.tl-output__text--wrap {
+  white-space: normal;
+  text-align: left;
+}
+.tl-files {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tl-file {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+}
+.tl-file:first-child {
+  padding-top: 0;
+}
+.tl-file img {
+  flex: none;
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+}
+.tl-file__text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.tl-file__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.tl-file__meta {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.tl-file__ops {
+  flex: none;
+  display: flex;
+  gap: var(--space-3);
+}
+.tl-note {
+  margin-top: var(--space-1);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+
+/* 9 列单行：不换行；列宽档位按内容选定，保证不省略 */
+.tl-table .table th,
+.tl-table .table td {
+  white-space: nowrap;
+}
+/* 耗时 + 超时标识（warning 小号） */
+.tl-hours {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+.tl-overtime {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-1) / 2);
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--status-warning-text);
+}
+.tl-overtime svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+/* 网格子项默认 min-width: auto 会被表格撑开导致整页横向滚动：限制在容器内，由表格外层横向滚动 */
+.tl-table {
+  min-width: 0;
+}
+/* 分页条左侧总数：说明文字级 */
+.tl-pager__total {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}

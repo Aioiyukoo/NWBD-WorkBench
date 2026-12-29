@@ -1,0 +1,49 @@
+/* 投标管理 · 新建项目弹窗：仅引用 tokens.css 令牌 */
+.np-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.np-title .tag {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+}
+.np {
+  display: grid;
+  gap: var(--space-4);
+}
+.np-info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--status-info-bg);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--status-info-text);
+}
+.np-info svg {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin-top: calc((var(--text-body-s-lh) - var(--size-icon)) / 2);
+}
+.np-row {
+  display: grid;
+  gap: var(--space-3) var(--space-4);
+}
+.np-row--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.np-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* 弹窗宽 720（ds FormDialog 只有 480 / 640 / 880 三档，本弹窗局部覆盖：640 + 64 + 16） */
+.dialog:has(.np) {
+  --dialog-w: calc(var(--dialog-w-md) + var(--space-8) + var(--space-4));
+}
+.np-form {
+  gap: var(--space-3);
+}

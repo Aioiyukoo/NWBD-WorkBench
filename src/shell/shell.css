@@ -1,0 +1,348 @@
+/* 业务外壳样式：仅引用 src/ds/tokens.css 令牌 */
+.user-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.user-card__trigger.btn {
+  flex: 1;
+  min-width: 0;
+  height: auto;
+  justify-content: flex-start;
+  padding: var(--space-2);
+  border-radius: var(--radius-control);
+}
+.user-card__trigger .btn__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.user-card__text {
+  display: grid;
+  min-width: 0;
+  text-align: left;
+}
+.user-card__name {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.user-card__role {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.user-card__bell {
+  position: relative;
+  display: inline-flex;
+}
+.shell-side.is-compact .user-card__text,
+.shell-side.is-compact .user-card__bell {
+  display: none;
+}
+.shell-side.is-compact .user-card__trigger.btn {
+  flex: none;
+  padding: var(--space-1);
+}
+.role-menu {
+  top: auto;
+  bottom: calc(100% + var(--tb-menu-offset));
+}
+.role-menu__group {
+  position: relative;
+}
+.role-menu__icon,
+.role-menu__chev {
+  width: var(--tb-ctl-icon);
+  height: var(--tb-ctl-icon);
+  color: var(--color-text-3);
+  flex: none;
+}
+.role-menu__current {
+  margin-left: auto;
+  padding-left: var(--space-3);
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.role-menu__parent[aria-expanded='true'] {
+  background: var(--color-bg-hover);
+}
+/* 二级菜单：贴在「切换角色」项右侧、底边对齐（无缝，悬浮移入不断开） */
+.role-submenu {
+  top: auto;
+  right: auto;
+  bottom: calc(var(--tb-menu-pad) * -1);
+  left: 100%;
+  transform: translateX(calc(var(--shift-popover-y) * -1));
+}
+.role-submenu.is-open {
+  transform: none;
+}
+.role-menu__item:disabled {
+  color: var(--color-text-4);
+  cursor: not-allowed;
+}
+.role-menu__item:disabled:hover {
+  background: transparent;
+}
+.role-menu__tag {
+  margin-left: auto;
+  font-size: var(--text-caption);
+  color: var(--color-text-4);
+}
+.placeholder-page {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-6);
+}
+.placeholder-page__sub {
+  font-size: var(--text-body-s);
+  color: var(--color-text-3);
+}
+
+/* =================== 侧栏精修（业务侧覆盖 ds，偏离项记录于 docs/DS-TODO.md） =================== */
+/* 层级：页面 canvas，侧栏与卡片 surface（白为抬起层）；两者之间不加描边 */
+.shell .shell-side {
+  padding: 0 var(--space-2) var(--space-4);
+  background: var(--color-bg-surface);
+}
+.shell {
+  /* 悬停底色改为半透明叠加（= rgba(15,23,42,0.04)）：原实色 #F1F5F9 与内容区 canvas 同色，悬停无反馈；
+     作用于外壳内全部引用 --color-bg-hover 的控件（工具条按钮、分页、侧栏、表格行等），选中态不变 */
+  --color-bg-hover: color-mix(in srgb, var(--color-text-1) 4%, transparent);
+}
+.shell .shell-main {
+  /* 页面底色加深到 #F1F5F9（= 已有 --neutral-100），仅作用于内容区；记入 docs/DS-TODO.md */
+  --color-bg-canvas: var(--neutral-100);
+  background: var(--color-bg-canvas);
+}
+/* 内容栅格：顶栏、tabs、工具栏、卡片、分页共用 32 左右边距 */
+.shell .shell-main > * {
+  --page-inline: max(var(--space-6), calc((100cqw - var(--content-max)) / 2));
+}
+/* Logo 区：高 64；Logo 24 + 名称 16/600；折叠图标仅 hover 显示（ds 已为 opacity 0 → hover 1） */
+.shell .shell-side .brand {
+  height: var(--space-8);
+  padding-left: calc(var(--space-3) - (var(--brand-hit) - var(--size-icon-lg)) / 2);
+  padding-right: var(--space-1);
+  gap: calc(var(--space-3) - (var(--brand-hit) - var(--size-icon-lg)) / 2);
+}
+.shell .shell-side .brand__mark {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  border-radius: var(--radius-tag);
+}
+.shell .shell-side .brand__name {
+  font-size: var(--text-title);
+  line-height: var(--text-title-lh);
+}
+/* 分组：组距 24；组标题 12/500 tertiary，距首项 8 */
+.shell .shell-side .nav-group {
+  height: calc(var(--space-5) + var(--text-caption-lh) + var(--space-2));
+  padding: var(--space-5) var(--space-3) var(--space-2);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-3);
+}
+.shell .shell-nav > div:first-child .nav-group {
+  height: calc(var(--space-2) + var(--text-caption-lh) + var(--space-2));
+  padding-top: var(--space-2);
+}
+/* 导航项：行高 44、项距 4；图标 20、图文间距 12；无左侧标线 */
+.shell .shell-side .nav-item {
+  height: calc(var(--size-control-lg) + var(--space-1));
+  margin-bottom: var(--space-1);
+  gap: var(--space-3);
+  border: 0;
+  box-shadow: none;
+  border-radius: var(--radius-control);
+  color: var(--color-text-3);
+  font-weight: var(--weight-regular);
+}
+.shell .shell-side .nav-item svg {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+.shell .shell-side .nav-item::before {
+  content: none;
+}
+.shell .shell-side .nav-item:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-2);
+}
+/* 选中：品牌色 8% 底、圆角 8、左右内缩 8（侧栏内边距），文字与图标 primary/500 */
+.shell .shell-side .nav-item[aria-current='page'] {
+  background: var(--list-row-selected-bg);
+  color: var(--color-text-1);
+  font-weight: var(--weight-medium);
+}
+/* 折叠态：72 − 8×2 = 56 内居中 */
+.shell .shell-side.is-compact .brand {
+  padding-left: calc((var(--sidebar-collapsed) - var(--space-2) * 2 - var(--brand-hit)) / 2);
+}
+.shell .shell-side.is-compact .nav-item {
+  padding-left: calc((var(--sidebar-collapsed) - var(--space-2) * 2 - var(--size-icon-md)) / 2);
+}
+.shell .shell-side.is-compact .nav-group {
+  height: var(--space-5);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.shell .shell-side.is-compact .shell-nav > div:first-child .nav-group {
+  height: var(--space-2);
+}
+/* 用户卡：第一行 姓名 14/500 + 铃铛；第二行 岗位 13/tertiary */
+.user-card {
+  align-items: center;
+}
+.user-card__role {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+}
+.user-card__dot {
+  position: absolute;
+  top: calc(var(--space-1) / 2);
+  right: calc(var(--space-1) / 2);
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+  box-shadow: 0 0 0 var(--border-width-focus) var(--color-bg-surface);
+  pointer-events: none;
+}
+
+/* 二级页面顶栏返回按钮：常显白底小方块（32 / 圆角 8），在 canvas 上立住；hover 叠 4%、active 叠 8%，过渡 120ms
+   叠色用 inset 阴影铺满（不使用渐变），图标颜色与大小沿用 ds；与面包屑间距 --tb-back-gap、tooltip 不变 */
+.shell .tb-back {
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  border-radius: var(--radius-control);
+  background: var(--color-bg-surface);
+  transition: box-shadow var(--duration-hover) var(--ease-standard);
+}
+.shell .tb-back:hover {
+  background: var(--color-bg-surface);
+  /* 悬停：淡淡的主题色（品牌 8%） */
+  box-shadow: inset 0 0 0 var(--size-control-md) color-mix(in srgb, var(--color-brand-base) 8%, transparent);
+}
+.shell .tb-back:active {
+  box-shadow: inset 0 0 0 var(--size-control-md) color-mix(in srgb, var(--color-brand-base) 14%, transparent);
+}
+.shell .tb-back:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-brand-base);
+  outline-offset: var(--border-width-focus);
+}
+
+/* 用户头像：图片铺满头像框（沿用 ds .avatar 尺寸与圆角） */
+.avatar--img {
+  overflow: hidden;
+  background: var(--color-bg-canvas);
+}
+.avatar--img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------- 侧栏 LOGO（业务层覆盖 ds Shell 样式，不改 ds） ----------------
+ * 展开：隐藏 ds 默认 Spark 标记，品牌名位置显示完整 LOGO（logo_full.svg，高 24）；
+ * 折叠：标记换成图形 LOGO（logo_icon.svg）；折叠态展开按钮的 hover 交互沿用 ds。 */
+.shell-side:not(.is-compact) .brand__logo-static {
+  display: none;
+}
+.shell .shell-side:not(.is-compact) .brand__name {
+  flex: none;
+  width: calc(var(--size-icon-lg) * 628.64 / 128); /* 按 SVG 比例，高 24 */
+  height: var(--size-icon-lg);
+  /* 与折叠态图形对齐：折叠态 brand 左内边距比展开态多 4，图形在 40 热区内居中 */
+  margin-left: calc(var(--space-1) + (var(--brand-hit) - var(--size-icon-lg) * 176.542 / 128) / 2);
+  background: url('/icons/logo_full.svg') left center / contain no-repeat;
+  overflow: hidden;
+  color: transparent; /* 品牌名文字保留给读屏，视觉由 LOGO 替代 */
+}
+/* 需与上方 .shell .shell-side .brand__mark（24×24）同级并在其后，否则宽度被压成正方形、图形缩小 */
+.shell .shell-side .brand__mark {
+  width: calc(var(--size-icon-lg) * 176.542 / 128); /* 按 SVG 比例，高 24 */
+  height: var(--size-icon-lg);
+  border-radius: 0;
+  background: url('/icons/logo_icon.svg') center / contain no-repeat;
+}
+.brand__mark svg {
+  display: none;
+}
+/* 展开态折叠按钮常显（ds 默认仅 hover 显示） */
+.brand__toggle {
+  opacity: 1;
+}
+
+/* Skill 标识：smart_search.svg 原尺寸 20（与线性图标同占位），图形自带底色，不额外加背景 */
+.skill-mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+.skill-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* ds 折叠态会隐藏 .nav-item 下所有直接子级 span（用于隐藏文字），Skill 标识的容器也是 span，需排除 */
+.shell .shell-side.is-compact .nav-item > .skill-mark {
+  display: inline-grid;
+}
+
+/* ---------------- 导航线性图标：20×20 框内居中；默认次级文字色，悬停 / 选中跟随文字色 ---------------- */
+.shell .shell-side .nav-item svg {
+  flex: none;
+  display: block;
+  color: var(--color-text-2);
+}
+.shell .shell-side .nav-item:hover svg,
+.shell .shell-side .nav-item[aria-current='page'] svg {
+  color: currentColor;
+}
+/* ---------------- 分组：组间无分隔线，靠组间距区分 ---------------- */
+.shell .shell-nav > div + div {
+  margin-top: var(--space-2);
+}
+/* Skill 分组标题：上 8 / 右 12 / 下 8 / 左 12，高 34（8 + 行高 18 + 8） */
+.shell .shell-nav > div + div .nav-group {
+  padding: var(--space-2) var(--space-3);
+  height: calc(var(--space-2) * 2 + var(--text-caption-lh));
+}
+.shell .shell-side.is-compact .shell-nav > div + div .nav-group {
+  height: var(--space-3);
+}
+/* 折叠态隐藏分组标题文字（上方 .shell .shell-side .nav-group 的颜色会盖掉 ds 的透明设置，导致「Skill」露出半截），保留组间距 */
+.shell .shell-side.is-compact .shell-nav .nav-group {
+  color: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+/* 折叠态：工作区与 Skill 分组之间 1px 分割线（画在第二组标题行的垂直中线，绝对定位不占位，间距不变） */
+.shell .shell-side.is-compact .shell-nav > div + div .nav-group {
+  position: relative;
+}
+.shell .shell-side.is-compact .shell-nav > div + div .nav-group::before {
+  content: '';
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  top: 50%;
+  height: var(--border-width);
+  background: var(--color-border-soft); /* 比 subtle 深一档 */
+}
+
+/* 用户菜单打开时侧栏不裁切：ds .shell-side 的 overflow: hidden 用于折叠过渡裁文字，
+ * 会切掉向右弹出的角色二级菜单；仅在菜单打开期间放开，关闭后恢复，不影响折叠过渡。
+ * 侧栏占位格已是 --z-dropdown 层级，菜单浮于主区之上。 */
+.shell .shell-side:has(.role-menu.is-open) {
+  overflow: visible;
+}

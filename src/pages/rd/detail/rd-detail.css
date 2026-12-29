@@ -1,0 +1,788 @@
+/* 研发部 · 项目详情二级页（只引用 tokens.css 令牌） */
+
+/* ---------------- 布局：左内容区独立滚动 + 右 360 Agent 对话 ---------------- */
+.rdd-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--table-col-xl) + var(--space-6) + var(--space-2)); /* 360 */
+  gap: var(--space-4);
+}
+.rdd-body.is-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.rdd-main {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+}
+.rdd-main > * {
+  flex: none;
+}
+
+/* ---------------- 头部项目卡（只读）：名称行沿用 .pcard__name / __mark / __title / __tag ---------------- */
+.rdh {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--detail-gap);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+}
+.rdh__main {
+  display: grid;
+  gap: var(--space-1);
+  flex: 1;
+  min-width: 0;
+}
+.rdh__name {
+  align-items: center;
+}
+.rdh__name .pcard__tag {
+  flex: none;
+}
+.rdh__meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding-left: calc(var(--size-control-sm) + var(--space-3));
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-3);
+}
+/* 字段间纵向短线（同列表卡 meta） */
+.rdh__meta > span + span::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: var(--space-3);
+  margin: 0 var(--space-5);
+  vertical-align: middle;
+  border-left: var(--border-width) solid var(--color-border);
+}
+.rdh__pct {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+  flex: none;
+}
+.rdh__pct-value {
+  font-family: var(--font-num);
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  color: var(--color-text-1);
+}
+.rdh__pct-label {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+/* 淡底标签：同市场部 .pcard__tag.is-warning 写法 */
+.pcard__tag.is-info .tag {
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+}
+.pcard__tag.is-success .tag {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+/* ---------------- 待确认卡组（页面顶部通栏） ----------------
+ * 所有卡在同一网格格内叠放（高度 = 最高一张，切卡不跳高）；k = 距当前卡的层数（最多 2）。
+ * 背景卡：向上错位 --rdp-peek、左右内缩，z 轴在下，内容隐藏，只露上沿；背景层不响应点击（inert + pointer-events）。
+ * 卡片底色用「warning 10% 叠 surface」得到不透明的浅底（--status-warning-bg 半透明，叠放会透出下层）。 */
+.rdp {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows var(--duration-expand) var(--ease-standard);
+}
+.rdp.is-closing {
+  grid-template-rows: 0fr;
+}
+.rdp__clip {
+  min-height: 0;
+  overflow: hidden;
+}
+.rdp__stack {
+  --rdp-peek: var(--space-2);
+  display: grid;
+  padding-top: calc(var(--rdp-peek) * var(--layers));
+  transition: padding-top var(--duration-expand) var(--ease-standard);
+}
+.rdp-card {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width) solid color-mix(in srgb, var(--status-warning-fill) 28%, var(--color-bg-surface));
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--status-warning-fill) 10%, var(--color-bg-surface));
+  margin-inline: calc(var(--space-3) * var(--k));
+  transform: translateY(calc(var(--rdp-peek) * var(--k) * -1));
+  transition:
+    transform var(--duration-expand) var(--ease-standard),
+    margin var(--duration-expand) var(--ease-standard),
+    opacity var(--duration-expand) var(--ease-standard);
+}
+.rdp-card:not(.is-front) {
+  pointer-events: none;
+}
+.rdp-card:not(.is-front) > * {
+  opacity: 0;
+}
+.rdp-card.is-leaving {
+  opacity: 0;
+  transform: translateY(calc(var(--rdp-peek) * -1));
+}
+.rdp-card__icon {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin-top: calc((var(--text-body-lh) - var(--size-icon)) / 2);
+  color: var(--status-warning-text);
+}
+/* 文案区占满剩余宽度；窄宽时操作区整体换到下一行，不挤压文案 */
+.rdp-card__body {
+  display: grid;
+  gap: var(--space-1);
+  flex: 1 1 calc(var(--table-col-xl) * 1.5);
+  min-width: 0;
+}
+.rdp-card__title {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.rdp-card__desc {
+  margin: 0;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+.rdp-card__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  margin-left: auto;
+  align-self: center;
+}
+.rdp-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-right: var(--space-2);
+}
+.rdp-pager__dots {
+  display: flex;
+  align-items: center;
+}
+/* 圆点：命中区 16，圆点本身 8；当前点品牌色 */
+.rdp-dot {
+  display: grid;
+  place-items: center;
+  width: var(--space-4);
+  height: var(--space-4);
+}
+.rdp-dot::after {
+  content: '';
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-text-3) 35%, transparent);
+  transition: background-color var(--duration-hover) var(--ease-standard);
+}
+.rdp-dot:hover::after {
+  background: color-mix(in srgb, var(--color-text-3) 60%, transparent);
+}
+.rdp-dot.is-on::after {
+  background: var(--color-brand-base);
+}
+.rdp-dot:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring);
+  border-radius: var(--radius-full);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rdp,
+  .rdp__stack,
+  .rdp-card {
+    transition: none;
+  }
+}
+
+/* ---------------- 页内选项卡 + 分区 ---------------- */
+.rdd-tabs {
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+}
+.rdd-panel {
+  display: grid;
+  gap: var(--space-5);
+}
+.rd-sec {
+  display: grid;
+  gap: var(--space-3);
+}
+.rd-sec__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control-md);
+}
+.rd-sec__title {
+  margin: 0;
+  font-size: var(--text-title-s);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+.rd-sec__sub {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-3);
+}
+.rd-sec__action {
+  margin-left: auto;
+}
+.rd-dl {
+  display: grid;
+  margin: 0;
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+}
+.rd-dl__row {
+  display: grid;
+  grid-template-columns: var(--table-col-md) minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+}
+.rd-dl__row + .rd-dl__row {
+  border-top: var(--border-width) solid var(--color-border-subtle);
+}
+.rd-dl__row dt {
+  color: var(--color-text-3);
+}
+.rd-dl__row dd {
+  margin: 0;
+  color: var(--color-text-1);
+}
+.rd-dl__note {
+  color: var(--color-text-3);
+}
+.rd-dir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+.rd-note {
+  margin: 0;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.rd-post {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------------- 本页表格：on-canvas（直接铺在页面背景上） ----------------
+ * 表头用「直接渲染在背景上的表格」专设的 --color-bg-table-header 档（台账同款），不是卡片内表格那一档；
+ * 描边只留横向 subtle 细线（无外框 / 阴影 / 圆角）；表头与数据同为常规字重，靠颜色与底纹区分。 */
+.rdd-panel .table-card {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+.rdd-panel .table th {
+  background: var(--color-bg-table-header);
+  box-shadow: inset 0 calc(var(--border-width) * -1) 0 var(--color-border-subtle);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-2);
+}
+.rdd-panel .table thead tr th:first-child,
+.rdd-panel .table thead tr th:last-child {
+  border-radius: 0;
+}
+.rdd-panel .table td {
+  box-shadow: inset 0 calc(var(--border-width) * -1) 0 var(--color-border-subtle);
+}
+.rdd-panel .table tbody tr:hover td {
+  background: var(--color-bg-hover);
+}
+
+/* ---------------- 里程碑分组表（组 / 子项层级） ----------------
+ * 阶段组头 / 暂无任务是表中的一行：tr 作定位参照，行内唯一的 button / span 绝对定位铺满整行
+ *（绝对定位的包含块是 tr，不受 td 的 overflow: hidden 裁切），其余单元格只负责底色与分隔线。
+ * 层级：组头 = 浅底色带 + 左侧展开箭头 + 强一档的阶段名 + 比任务行稍强的上分隔线；
+ *       任务行 = 无底色，内容右缩一级，缩进处一条 subtle 竖向归属线（从组头下方延伸到该组最后一行）。 */
+.rdm-table {
+  --rdm-indent: var(--space-5); /* 任务行相对组头右缩一级：与组头序号的左缘对齐 */
+  --rdm-line-x: calc(var(--space-section) + var(--space-2)); /* 归属线位置 = 展开箭头的中心线 */
+}
+.rdm-table tbody tr:has(.rdm-g, .rdm-empty) {
+  position: relative;
+}
+/* 组头：整行浅底色带（无圆角 / 卡片边框 / 左右留白）；上分隔线比普通行线（subtle）稍强一档（soft），无下线 */
+.rdm-table tbody tr:has(.rdm-g) td,
+.rdm-table tbody tr:has(.rdm-g):hover td {
+  background: var(--color-bg-subtle);
+  box-shadow: inset 0 var(--border-width) 0 var(--color-border-soft);
+}
+/* 组头前一行不再画自己的下线，避免与组头上线叠成两道 */
+.rdm-table tbody tr:not(:has(.rdm-g)):has(+ tr .rdm-g) td {
+  box-shadow: none;
+}
+.rdm-g {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0 var(--space-section);
+  text-align: left;
+  white-space: nowrap;
+}
+.rdm-g:hover {
+  background: color-mix(in srgb, var(--color-text-1) 3%, transparent);
+}
+.rdm-g:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-focus-ring);
+  outline-offset: calc(var(--border-width-focus) * -1);
+}
+.rdm-g .status,
+.rdm-g .pcard__tag {
+  flex: none;
+}
+/* 展开箭头（最左，紧挨序号）：收起朝右，展开朝下 */
+.rdm-g__chev {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin-right: calc(var(--space-1) * -1); /* 与序号间距 12 → 8 */
+  color: var(--color-text-3);
+  transition: transform var(--duration-hover) var(--ease-standard);
+}
+.rdm-g[aria-expanded='true'] .rdm-g__chev {
+  transform: rotate(90deg);
+}
+/* 组头右侧摘要：组自己的小字，不属于任何数据列；标签 = 说明语义，值 = 次要文字 */
+.rdm-g__sum {
+  display: inline-flex;
+  align-items: baseline;
+  margin-left: auto;
+}
+.rdm-g__sum-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+.rdm-g__sum-item + .rdm-g__sum-item::before {
+  content: '·';
+  margin: 0 var(--space-2);
+  color: var(--color-text-3);
+}
+.rdm-g__sum-k {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.rdm-g__sum-v {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+
+/* 任务行：子项。无底色、仅极轻横线；首列右缩一级 + 竖向归属线；负责人 / 计划 / 预估·实际为次要文字 */
+.rdm-table tbody tr:has(.rdm-task) td:first-child {
+  position: relative;
+  padding-left: calc(var(--space-section) + var(--rdm-indent));
+}
+.rdm-table tbody tr:has(.rdm-task) td:first-child::before,
+.rdm-empty::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--rdm-line-x);
+  width: 0;
+  border-left: var(--border-width) solid var(--color-border-subtle);
+}
+.rdm-table tbody tr:has(.rdm-task):hover td {
+  background: color-mix(in srgb, var(--color-text-1) 3%, transparent);
+}
+.rdm-task {
+  font-weight: var(--weight-regular);
+  color: var(--color-text-1);
+}
+.rdm-table td.rdm-sec {
+  color: var(--color-text-2);
+}
+/* 无任务：同样缩进对齐，跨列一行 */
+.rdm-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: calc(var(--space-section) + var(--rdm-indent));
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-3);
+}
+.rdm-table tbody tr:has(.rdm-empty):hover td {
+  background: transparent;
+}
+/* 序号圆：尺寸与状态色同市场部 stepper 紧凑节点（圆 20 / ✓ / 序号） */
+.rdm__no {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  border-radius: var(--radius-full);
+  background: var(--st-bg);
+  color: var(--st-text);
+  font-size: var(--text-caption);
+  line-height: 1;
+  box-shadow: inset 0 0 0 calc(var(--border-width) * 1.5) var(--st-fill);
+}
+.rdm__no.st-neutral {
+  background: var(--color-bg-surface);
+  color: var(--color-text-3);
+  box-shadow: inset 0 0 0 calc(var(--border-width) * 1.5) var(--color-border);
+}
+.rdm__no svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+/* 阶段名：区块标题语义（--text-title-s）+ 主文字色 + medium，明显强于任务行（常规字重），但不整体加粗 */
+.rdm__name {
+  font-size: var(--text-title-s);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+
+/* ---------------- 右栏对话 ---------------- */
+.rd-chat__titles {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.rd-chat__sub {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+
+/* ---------------- 顶栏操作区 ---------------- */
+.rd-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--tb-action-gap);
+  white-space: nowrap;
+}
+.rd-actions .status {
+  font-size: var(--tb-ctl-font);
+}
+.rd-chip__chev {
+  color: var(--color-text-3);
+}
+.rd-actions__sep {
+  flex: none;
+  width: 0;
+  height: var(--space-4);
+  border-left: var(--border-width) solid var(--color-border);
+}
+.rd-tb-danger,
+.rd-tb-danger:hover {
+  color: var(--color-danger);
+}
+.rd-menu__danger,
+.rd-menu__danger:hover {
+  color: var(--color-danger);
+}
+/* 更多菜单中的「风险标识 ▸」：悬浮 / 聚焦时向左展开子菜单（菜单右对齐，右侧无空间） */
+.rd-menu__group {
+  position: relative;
+}
+.rd-menu__current {
+  margin-left: auto;
+  padding-left: var(--space-3);
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.rd-menu__chev {
+  width: var(--tb-ctl-icon);
+  height: var(--tb-ctl-icon);
+  color: var(--color-text-3);
+}
+.rd-submenu {
+  top: calc(var(--tb-menu-pad) * -1);
+  right: 100%;
+}
+.rd-menu__group:hover > .rd-submenu,
+.rd-menu__group:focus-within > .rd-submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--duration-enter) var(--ease-decelerate),
+    transform var(--duration-enter) var(--ease-decelerate),
+    visibility 0s;
+}
+
+/* ---------------- 弹窗 / 抽屉 ---------------- */
+.rdd-form {
+  display: grid;
+  gap: var(--space-4);
+}
+.rdd-hint {
+  margin: 0;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.rdd-danger {
+  color: var(--color-danger);
+}
+.rdd-tips {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-6);
+  border-radius: var(--radius-control);
+  background: var(--status-info-bg);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--status-info-text);
+}
+.rdd-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-danger);
+}
+.rdd-error svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+/* 节点计划：表头吸顶（滚动发生在弹窗内容区），底部由 FormDialog 固定 */
+.rdd-plan {
+  display: grid;
+  gap: var(--space-3);
+}
+.rdd-plan__table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--color-bg-surface);
+}
+.rdd-plan__stage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.rdd-plan__stage.is-locked {
+  color: var(--color-text-3);
+}
+.rdd-plan__stage svg {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+/* 项目配置抽屉：宽 860（ds 抽屉档位 480 / 640 / 720，局部覆盖：880 − 24 + 4） */
+.drawer--right:has(.rdcfg) {
+  --drawer-w: calc(var(--dialog-w-lg) - var(--space-5) + var(--space-1));
+}
+.rdcfg {
+  display: grid;
+  gap: var(--space-3);
+}
+.rdcfg__contract,
+.rdcfg__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.rdcfg__bar {
+  justify-content: space-between;
+}
+.rdcfg__label {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-3);
+}
+.rdcfg__warn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--status-warning-bg);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--status-warning-text);
+}
+.rdcfg__warn svg {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin-top: calc((var(--text-body-s-lh) - var(--size-icon)) / 2);
+}
+.rdcfg__count {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-2);
+}
+.rdcfg__list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+}
+.rdcfg__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto var(--table-col-sm) var(--table-col-sm);
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+}
+.rdcfg__row + .rdcfg__row {
+  border-top: var(--border-width) solid var(--color-border-subtle);
+}
+.rdcfg__row.is-skipped {
+  background: var(--color-bg-subtle);
+}
+.rdcfg__row.is-skipped .rdcfg__name {
+  color: var(--color-text-3);
+}
+.rdcfg__main {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.rdcfg__name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.rdcfg__code {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-regular);
+  color: var(--color-text-3);
+}
+.rdcfg__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.rdcfg__lack {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-danger);
+}
+.rdcfg__deps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+.rdcfg__skip {
+  font-size: var(--text-body-s);
+}
+
+/* 项目人员：岗位卡片 */
+.rdmem {
+  display: grid;
+  gap: var(--space-3);
+}
+.rdmem__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+.rdmem__card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+}
+.rdmem__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.rdmem__post {
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.rdmem__n,
+.rdmem__empty {
+  margin: 0;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.rdmem__list {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rdmem__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-1);
+}
+.rdmem__name {
+  flex: 1;
+  min-width: 0;
+}
+.rdmem__primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-2);
+  cursor: pointer;
+}
+.rdmem__primary input {
+  accent-color: var(--color-brand-base);
+}

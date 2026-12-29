@@ -1,0 +1,188 @@
+/* ProjectStepper：三节点 flex:1 均分整卡宽度；连接线从节点右侧 8 到下一节点圆左侧 8，垂直居中于圆心。
+   颜色经 .st-{tone} 的 --st-fill / --st-text，不新增颜色值。 */
+.pstep {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+.pstep__item {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1 1 0;
+}
+.pstep__line {
+  flex: 1;
+  min-width: var(--space-3);
+  height: var(--border-width);
+  margin: calc(var(--text-body-lh) / 2) var(--space-2) 0;
+  background: var(--color-border-subtle);
+}
+.pstep__node {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-width: 0;
+  flex: 0 1 auto;
+  padding: 0;
+  border-radius: var(--radius-xs);
+  text-align: left;
+}
+.pstep__node:hover .pstep__name {
+  color: var(--color-brand-base);
+}
+.pstep__node:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-brand-base);
+  outline-offset: var(--border-width-focus);
+}
+/* 8px 状态点：实心 = tone 填充；进行中加 2px 外环；未开始空心 */
+.pstep__dot {
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--st-fill);
+}
+.pstep--active .pstep__dot {
+  box-shadow: 0 0 0 var(--border-width-focus) var(--st-bg);
+}
+.pstep--pending .pstep__dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-border);
+}
+.pstep__text {
+  display: grid;
+  min-width: 0;
+}
+.pstep__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+  white-space: nowrap;
+  transition: color var(--duration-hover) var(--ease-standard);
+}
+.pstep__node.is-current .pstep__name {
+  font-weight: var(--weight-semibold);
+}
+.pstep__meta {
+  padding-left: calc(var(--space-2) * 2); /* 与名称左对齐（点 8 + 间距 8） */
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pstep__status {
+  color: var(--color-text-3);
+}
+/* 只有进行中 / 预警 / 逾期的状态文字着色；已完成与未开始为 tertiary */
+.pstep--active .pstep__status,
+.pstep--warning .pstep__status,
+.pstep--overdue .pstep__status {
+  color: var(--st-text);
+}
+
+/* ============ 紧凑式变体（卡片）：左圆右文；圆 20 内含 ✓ / 序号；连线自适应（最小 24）+ 两侧 8；整组靠左不拉伸 ============ */
+.pstep--compact .pstep__item {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+/* 自适应：连线 flex:1 吸收剩余宽度（最小 24）；节点仅在连线到最小值后才收缩并省略名称 */
+.pstep--compact .pstep__item:not(:last-child) {
+  flex: 1 1 0; /* 等宽基准：节点位置不受内容宽度影响，各卡片上下对齐；剩余空间只给连线 */
+}
+/* 末节点固定预留 152：容纳最长内容「进行中 · 计划 MM-DD」（实测 147）；各卡片宽度一致，保持对齐 */
+.pstep--compact .pstep__item:last-child {
+  flex: none;
+  width: calc(var(--space-8) * 2 + var(--space-5));
+}
+.pstep--compact .pstep__node {
+  display: inline-flex;
+  flex: 0 1 auto; /* 不拉伸：宽度 = 圆 + 名称 / 状态行内容 */
+  width: fit-content;
+  min-width: 0;
+}
+.pstep--compact .pstep__line {
+  flex: 1 1 auto;
+  min-width: var(--space-5); /* 24 */
+  height: calc(var(--border-width) * 1.5);
+  /* 两侧 16；纵向与圆一起下移 1px，对齐汉字视觉中心 */
+  margin: calc(var(--size-icon-md) / 2 - var(--border-width) * 0.75 + var(--border-width)) var(--space-4) 0;
+  background: color-mix(in srgb, var(--color-border) 50%, transparent); /* 未走段：控件边界色 50% 不透明度 */
+  opacity: 0.3; /* 连线整体淡化：已走段 / 未走段同比降低 */
+}
+.pstep--compact .pstep__item.is-passed .pstep__line {
+  background: var(--status-success-fill);
+}
+.pstep--compact .pstep__dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Noto Sans SC 汉字墨迹中心比 20 行高的几何中心低 1px，圆下移 1px 与名称视觉居中 */
+  margin-top: var(--border-width);
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  background: var(--st-bg);
+  color: var(--st-text);
+  font-size: var(--text-caption);
+  line-height: 1;
+  box-shadow: inset 0 0 0 calc(var(--border-width) * 1.5) var(--st-fill);
+}
+.pstep--compact .pstep__dot svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+/* 节点浅底 + 描边 + 深字；已完成描边 1px，其余 1.5px */
+.pstep--compact .pstep__node.pstep--done .pstep__dot {
+  box-shadow: inset 0 0 0 var(--border-width) var(--st-fill);
+}
+.pstep--compact .pstep__node.pstep--pending .pstep__dot {
+  background: var(--color-bg-surface);
+  box-shadow: inset 0 0 0 calc(var(--border-width) * 1.5) var(--color-border);
+  color: var(--color-text-3);
+}
+.pstep--compact .pstep__name {
+  display: block;
+  line-height: var(--size-icon-md);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 名称统一 500；当前阶段靠状态词颜色与节点圆区分 */
+.pstep--compact .pstep__node.is-current .pstep__name {
+  font-weight: var(--weight-medium);
+}
+.pstep--compact .pstep__meta {
+  padding-left: 0;
+  /* 状态行参与节点宽度，hover 背景完整包住圆 + 名称 + 状态行 */
+}
+
+/* 节点热区（卡片）：内边距 4 8 + 负外边距 -4 -8，不改变占位；悬停 / 键盘聚焦为中性叠加底 */
+.pstep--compact .pstep__node {
+  margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  transition: background-color var(--duration-hover) var(--ease-standard);
+}
+.pstep--compact .pstep__node:hover,
+.pstep--compact .pstep__node:focus-visible {
+  background: color-mix(in srgb, var(--color-text-1) 4%, transparent);
+}
+.pstep--compact .pstep__node:hover .pstep__name {
+  color: var(--color-text-1);
+}
+
+/* 静态节点（不可点击）：无热区底色、无手型 */
+.pstep--compact.is-static .pstep__node {
+  cursor: default;
+}
+.pstep--compact.is-static .pstep__node:hover {
+  background: none;
+}

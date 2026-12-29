@@ -1,0 +1,422 @@
+/* 统计报表：仅引用 tokens.css 令牌；图表色只用 --chart-1..10 */
+.rp {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-page);
+}
+.rp-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.rp-intro__text {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-3);
+}
+.rp-intro__src {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.rp-intro__src svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+/* KPI */
+.rp-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.rp-kpi {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+  min-width: 0;
+}
+.rp-kpi__label {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.rp-kpi__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.rp-kpi__num {
+  font-family: var(--font-num);
+  font-size: var(--text-display);
+  line-height: var(--text-display-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+  white-space: nowrap;
+}
+.rp-kpi__unit {
+  font-size: var(--text-body-s);
+  color: var(--color-text-3);
+}
+
+/* 图表卡 */
+.rp-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.rp-card {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+}
+.rp-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.rp-card__title {
+  font-size: var(--text-body);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+.rp-card__sub {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.rp-card__src {
+  margin-left: auto;
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+.rp-total {
+  margin-left: auto;
+  align-self: center;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-tag);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+}
+
+/* 柱图 */
+.rp-bars {
+  display: block;
+  width: 100%;
+  height: calc(var(--space-8) * 3); /* 192 */
+  overflow: visible;
+}
+.rp-bars__base {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+.rp-bars__val {
+  font-family: var(--font-num-tab);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  fill: var(--color-text-2);
+}
+.rp-bars__x {
+  font-family: var(--font-num-tab);
+  font-size: var(--text-caption);
+  fill: var(--color-text-3);
+}
+.rp-bars__item rect {
+  transition: opacity var(--duration-hover) var(--ease-standard);
+}
+.rp-bars:hover .rp-bars__item rect {
+  opacity: 0.55;
+}
+.rp-bars:hover .rp-bars__item:hover rect {
+  opacity: 1;
+}
+
+/* 投标结果结构 */
+.rp-struct__body {
+  display: grid;
+  grid-template-columns: calc(var(--space-8) * 3.5) minmax(0, 1fr); /* 224 */
+  align-items: center;
+  gap: var(--space-6);
+}
+.rp-donut {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rp-donut__num {
+  font-family: var(--font-num);
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
+  fill: var(--color-text-1);
+}
+.rp-donut__label {
+  font-size: var(--text-caption);
+  fill: var(--color-text-3);
+}
+.rp-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rp-legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control-sm);
+  font-size: var(--text-body-s);
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+}
+.rp-legend__dot {
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--border-width);
+}
+.rp-legend__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-1);
+}
+.rp-legend__val {
+  flex: none;
+  color: var(--color-text-2);
+}
+.rp-note {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+
+/* 明细表 */
+.rp-2l {
+  display: grid;
+  min-width: 0;
+}
+.rp-2l__main {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-body);
+  line-height: var(--text-body-lh);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.rp-2l__sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.rp-card .table tbody td {
+  height: calc(var(--space-7) + var(--space-2)); /* 56 */
+}
+.rp-stage {
+  display: inline-flex;
+  align-items: center;
+  height: var(--tag-h);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-tag);
+  background: color-mix(in srgb, var(--color-brand-base) 8%, var(--color-bg-surface));
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  color: var(--color-brand-base);
+}
+
+/* 色号工具类：填充 / 描边 / 色块 / 浅底（合计标签） */
+.rp-fill-1 { fill: var(--chart-1); }
+.rp-stroke-1 { stroke: var(--chart-1); }
+.rp-bg-1 { background: var(--chart-1); }
+.rp-tint-1 { background: color-mix(in srgb, var(--chart-1) 12%, var(--color-bg-surface)); color: color-mix(in srgb, var(--chart-1) 75%, var(--color-text-1)); }
+.rp-fill-2 { fill: var(--chart-2); }
+.rp-stroke-2 { stroke: var(--chart-2); }
+.rp-bg-2 { background: var(--chart-2); }
+.rp-tint-2 { background: color-mix(in srgb, var(--chart-2) 12%, var(--color-bg-surface)); color: color-mix(in srgb, var(--chart-2) 75%, var(--color-text-1)); }
+.rp-fill-3 { fill: var(--chart-3); }
+.rp-stroke-3 { stroke: var(--chart-3); }
+.rp-bg-3 { background: var(--chart-3); }
+.rp-tint-3 { background: color-mix(in srgb, var(--chart-3) 12%, var(--color-bg-surface)); color: color-mix(in srgb, var(--chart-3) 75%, var(--color-text-1)); }
+.rp-fill-4 { fill: var(--chart-4); }
+.rp-stroke-4 { stroke: var(--chart-4); }
+.rp-bg-4 { background: var(--chart-4); }
+.rp-tint-4 { background: color-mix(in srgb, var(--chart-4) 12%, var(--color-bg-surface)); color: color-mix(in srgb, var(--chart-4) 75%, var(--color-text-1)); }
+.rp-fill-5 { fill: var(--chart-5); }
+.rp-stroke-5 { stroke: var(--chart-5); }
+.rp-bg-5 { background: var(--chart-5); }
+.rp-tint-5 { background: color-mix(in srgb, var(--chart-5) 12%, var(--color-bg-surface)); color: color-mix(in srgb, var(--chart-5) 75%, var(--color-text-1)); }
+.rp-fill-6 { fill: var(--chart-6); }
+.rp-stroke-6 { stroke: var(--chart-6); }
+.rp-bg-6 { background: var(--chart-6); }
+.rp-tint-6 { background: color-mix(in srgb, var(--chart-6) 12%, var(--color-bg-surface)); color: color-mix(in srgb, var(--chart-6) 75%, var(--color-text-1)); }
+.rp-fill-7 { fill: var(--chart-7); }
+.rp-stroke-7 { stroke: var(--chart-7); }
+.rp-bg-7 { background: var(--chart-7); }
+.rp-tint-7 { background: color-mix(in srgb, var(--chart-7) 12%, var(--color-bg-surface)); color: color-mix(in srgb, var(--chart-7) 75%, var(--color-text-1)); }
+.rp-fill-8 { fill: var(--chart-8); }
+.rp-stroke-8 { stroke: var(--chart-8); }
+.rp-bg-8 { background: var(--chart-8); }
+.rp-tint-8 { background: color-mix(in srgb, var(--chart-8) 12%, var(--color-bg-surface)); color: color-mix(in srgb, var(--chart-8) 75%, var(--color-text-1)); }
+.rp-fill-9 { fill: var(--chart-9); }
+.rp-stroke-9 { stroke: var(--chart-9); }
+.rp-bg-9 { background: var(--chart-9); }
+.rp-tint-9 { background: color-mix(in srgb, var(--chart-9) 12%, var(--color-bg-surface)); color: color-mix(in srgb, var(--chart-9) 75%, var(--color-text-1)); }
+.rp-fill-10 { fill: var(--chart-10); }
+.rp-stroke-10 { stroke: var(--chart-10); }
+.rp-bg-10 { background: var(--chart-10); }
+.rp-tint-10 { background: color-mix(in srgb, var(--chart-10) 12%, var(--color-bg-surface)); color: color-mix(in srgb, var(--chart-10) 75%, var(--color-text-1)); }
+
+/* ================= 合同统计 ================= */
+.rp-intro__texts {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.rp-strong {
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.rp-card__end {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  align-self: center;
+}
+/* 方向金额横条 */
+.rp-hbars {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rp-hbar {
+  display: grid;
+  grid-template-columns: calc(var(--space-8) * 2) minmax(0, 1fr) calc(var(--space-8) * 1.75);
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-body-s);
+}
+.rp-hbar__name {
+  color: var(--color-text-1);
+  white-space: nowrap;
+}
+.rp-hbar__track {
+  display: block;
+  height: var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-canvas);
+  overflow: hidden;
+}
+.rp-hbar__track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.rp-hbar__val {
+  text-align: right;
+  font-family: var(--font-num-tab);
+  color: var(--color-text-1);
+}
+/* 六张分析卡：3 列 × 2 行 */
+.rp-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.rp-pie {
+  display: grid;
+  grid-template-columns: calc(var(--space-8) * 2 + var(--space-3)) minmax(0, 1fr); /* 140 */
+  align-items: center;
+  gap: var(--space-4);
+}
+.rp-legend--1 {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+.rp-numcard__body {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-2);
+  min-height: calc(var(--space-8) * 2 + var(--space-3));
+}
+/* 数字卡 40/600：字号规范无 40 档，取最大档 --text-display（28） */
+.rp-numcard__num {
+  font-family: var(--font-num);
+  font-size: var(--text-display);
+  line-height: var(--text-display-lh);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-1);
+}
+.rp-numcard__note {
+  font-size: var(--text-body-s);
+  color: var(--color-text-3);
+  text-align: center;
+}
+/* 台账：表格容器横向滚动由 ds Table 处理 */
+.rp-ledger {
+  min-width: 0;
+}
+/* 占前十合计迷你横条 */
+.rp-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+.rp-mini__track {
+  flex: 1;
+  height: calc(var(--space-1) * 1.5);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-canvas);
+  overflow: hidden;
+}
+.rp-mini__track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--chart-1);
+}
+
+/* 投标结果结构：结论放右上角，说明文字级；放不下时收起为信息按钮 */
+.rp-fit {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-self: center;
+}
+.rp-struct__concl {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+  white-space: nowrap;
+}
+.rp-fit__probe {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+/* 前十大客户卡头：垂直居中、从左排列 */
+.rp-card__head--center {
+  align-items: center;
+  justify-content: flex-start;
+}

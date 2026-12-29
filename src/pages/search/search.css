@@ -1,0 +1,194 @@
+/* 招投标智能检索 · 技能包配置：仅引用 tokens.css 令牌 */
+.sp {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-page);
+}
+.sp-intro {
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--color-text-3);
+}
+.sp-dirty {
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+  white-space: nowrap;
+}
+.sp-hint {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption-lh);
+  color: var(--color-text-3);
+}
+.sp-card {
+  display: grid;
+  border-radius: var(--radius-card);
+  border: var(--border-width) solid var(--color-border-subtle);
+  background: var(--color-bg-surface);
+}
+.sp-card > * {
+  padding: var(--space-4) var(--space-5);
+}
+.sp-card > * + * {
+  border-top: var(--border-width) solid var(--color-border-subtle);
+}
+.sp-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+.sp-block {
+  display: grid;
+  gap: var(--space-3);
+}
+.sp-block__head,
+.sp-block__foot {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+.sp-block__foot {
+  align-items: center;
+}
+.sp-block__title {
+  font-size: var(--text-body);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.sp-block__title em {
+  font-style: normal;
+  color: var(--color-danger);
+}
+.sp-block__end {
+  margin-left: auto;
+  font-size: var(--text-caption);
+  color: var(--color-text-3);
+}
+
+/* 关键词标签：高 28、圆角 6；启用品牌 8% 底 + 品牌字，禁用 canvas 底 + tertiary 字 */
+.sp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-chip {
+  display: inline-flex;
+  align-items: center;
+  height: var(--size-control-sm);
+  border-radius: var(--radius-tag);
+  font-size: var(--text-body-s);
+  transition: background-color var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard);
+}
+.sp-chip.is-on {
+  background: color-mix(in srgb, var(--color-brand-base) 8%, var(--color-bg-surface));
+  color: var(--color-brand-base);
+}
+.sp-chip.is-off {
+  background: var(--color-bg-canvas);
+  color: var(--color-text-3);
+}
+.sp-chip.is-off .sp-chip__word {
+  text-decoration: line-through;
+}
+.sp-chip__word {
+  height: 100%;
+  padding: 0 var(--space-1) 0 var(--space-2);
+  border-radius: var(--radius-tag) 0 0 var(--radius-tag);
+  color: inherit;
+}
+.sp-chip__x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 var(--space-2) 0 var(--space-1);
+  border-radius: 0 var(--radius-tag) var(--radius-tag) 0;
+  color: inherit;
+  opacity: 0.7;
+}
+.sp-chip__x:hover {
+  opacity: 1;
+}
+.sp-chip__x svg {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+.sp-chip__word:focus-visible,
+.sp-chip__x:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-brand-base);
+  outline-offset: calc(var(--border-width-focus) * -1);
+}
+.sp-add {
+  display: flex;
+  gap: var(--space-2);
+}
+.sp-add__input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 日期 / 区域 */
+.sp-ranges {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* 平台集 */
+.sp-plats {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-plat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: calc(var(--space-7) + var(--space-1)); /* 52 */
+  border-bottom: var(--border-width) solid var(--color-border-subtle);
+}
+.sp-plat__dot {
+  flex: none;
+  width: var(--size-dot);
+  height: var(--size-dot);
+  border-radius: var(--radius-full);
+  background: var(--st-fill);
+}
+.sp-plat__name {
+  font-size: var(--text-body-s);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-1);
+}
+.sp-plat__end {
+  margin-left: auto;
+}
+.sp-plats__sum {
+  font-size: var(--text-body-s);
+}
+.sp-info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--status-info-bg);
+  font-size: var(--text-body-s);
+  line-height: var(--text-body-s-lh);
+  color: var(--status-info-text);
+}
+.sp-info svg {
+  flex: none;
+  width: var(--size-icon);
+  height: var(--size-icon);
+  margin-top: calc((var(--text-body-s-lh) - var(--size-icon)) / 2);
+}
+
+/* 平台集标题旁的说明按钮：与标题基线居中 */
+.sp-block__head .sp-tip {
+  align-self: center;
+  color: var(--color-text-3);
+}
