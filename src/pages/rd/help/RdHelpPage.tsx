@@ -101,7 +101,7 @@ export function RdHelpPage({ tab }: { tab: RdHelpTab }) {
         <div className="bidding__search">
           <TextInput icon={<I.IconSearch />} placeholder="搜索项目 / 标题" aria-label="搜索项目 / 标题" value={q} onChange={(e) => setQ(e.target.value)} />
         </div>
-        <Button variant="primary" icon={I.IconPlus} onClick={open}>
+        <Button variant="primary" icon={I.IconPlus} onClick={open} className="rdh-report-btn">
           上报困难
         </Button>
       </div>

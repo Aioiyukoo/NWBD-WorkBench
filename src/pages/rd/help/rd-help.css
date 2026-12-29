@@ -56,3 +56,7 @@
 .rdh > .hp-list {
   grid-template-columns: minmax(0, 1fr);
 }
+/* 「上报困难」主按钮高 60（48 + 12） */
+.rdh .rdh-report-btn {
+  height: calc(var(--space-7) + var(--space-3));
+}
