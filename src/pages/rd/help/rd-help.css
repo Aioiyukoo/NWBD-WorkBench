@@ -39,3 +39,20 @@
   font-size: var(--text-body);
   color: var(--color-text-2);
 }
+/* 布局：操作区左搜索右主按钮；卡片一行一列；容器本身无卡片底，直接落在页面背景上 */
+.rdh {
+  grid-template-columns: minmax(0, 1fr);
+  background: transparent;
+  border: 0;
+}
+.rdh > .bidding__bar {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+}
+.rdh > .bidding__bar > .btn,
+.rdh > .bidding__bar > button {
+  margin-left: auto;
+}
+.rdh > .hp-list {
+  grid-template-columns: minmax(0, 1fr);
+}
