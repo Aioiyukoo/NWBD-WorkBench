@@ -1,5 +1,5 @@
 {
-  "description": "Provides a streamlined project framework setup enabling developers to quickly initiate projects without predefined content, enhancing workflow efficiency.",
+  "description": "Helps R&D teams report project difficulties, track submitted and assigned requests, and review archived issues and approval responses.",
   "robots": {
     "index": false
   },

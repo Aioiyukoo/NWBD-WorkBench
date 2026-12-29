@@ -22,6 +22,7 @@ import { RdProjectsPage } from '../pages/rd/projects/RdProjectsPage'
 import { RdTodosPage } from '../pages/rd/todos/RdTodosPage'
 import { RdResourcesPage } from '../pages/rd/resources/RdResourcesPage'
 import { RdRisksPage } from '../pages/rd/risks/RdRisksPage'
+import { RdHelpPage, RdHelpTabs, type RdHelpTab } from '../pages/rd/help/RdHelpPage'
 import { RdChangesPage } from '../pages/rd/changes/RdChangesPage'
 import { RdTasksPage } from '../pages/rd/tasks/RdTasksPage'
 import { RdTaskActions, RdTaskDetail } from '../pages/rd/tasks/RdTaskDetail'
@@ -46,6 +47,7 @@ export function BizShell() {
   const [role, setRole] = useState<Role>(() => roles.find((r) => r.id === defaultRoleId)!)
   const [tasksTab, setTasksTab] = useState<TasksTab>('bidding')
   const [helpTab, setHelpTab] = useState<HelpTab>('report')
+  const [rdHelpTab, setRdHelpTab] = useState<RdHelpTab>('report')
   const [reportTab, setReportTab] = useState<ReportTab>('bid')
   const groups = useMemo(() => role.navGroupIds.map((id) => navGroups[id]).filter(Boolean) as NavGroup[], [role])
   const items = groups.flatMap((g) => g.items)
@@ -161,6 +163,8 @@ export function BizShell() {
             ? { title: current.label, actions: <ReportActions value={reportTab} onChange={setReportTab} /> }
             : current?.id === 'bidding'
             ? { title: current.label, actions: <SearchActions /> }
+            : current?.id === 'rd-help'
+            ? { title: current.label, actions: <RdHelpTabs value={rdHelpTab} onChange={setRdHelpTab} /> }
             : current?.id === 'help'
             ? { title: current.label, actions: <HelpTabs value={helpTab} onChange={setHelpTab} /> }
             : { title: current?.label ?? '' }
@@ -197,6 +201,8 @@ export function BizShell() {
         <ReportsPage tab={reportTab} />
       ) : current?.id === 'bidding' ? (
         <SearchPage />
+      ) : current?.id === 'rd-help' ? (
+        <RdHelpPage tab={rdHelpTab} />
       ) : current?.id === 'help' ? (
         <HelpPage tab={helpTab} onTab={setHelpTab} />
       ) : current?.id === 'logs' ? (
